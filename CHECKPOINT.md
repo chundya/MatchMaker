@@ -35,6 +35,22 @@ ank prediction.
   close 1, 2, 4; top jodis 81, 82, 84. The originally logged
   prediction for that day (open 9, 1, 3; close 8, 9, 5) was kept in
   `analysis/reports/predictions-log.csv` for integrity.
+- Result 2026-12-19 (Sat): 180-99-450, fetched from dpbossx and
+  cross-checked on two independent chart sites (Mama567, Kurnool
+  Bazar) on the evening of 2026-12-19. Open ank 9, close ank 9.
+  Verification: the originally logged prediction hit both sides
+  (open 9 was its #1, close 9 its #2; jodi 99 was #2 in its grid).
+  The new model hit open (9 was #2 of 8, 9, 5) but missed close
+  (1, 2, 4), so its 9-jodi grid missed. One draw proves nothing
+  either way; note 9 was also the date unit digit and hit both
+  sides, against that day's least-bet expectation. Scoreboard now
+  (3 confirmed logged predictions): open@3 2/3, close@3 1/3,
+  jodi-in-9 1/3, exact 0/3. Dataset now 4,284 rows / 4,143 valid
+  jodis through 2026-12-19.
+- New model prediction logged 2026-12-19 evening for the next draw,
+  Monday 2026-12-21: open 9, 5, 3; close 1, 2, 4; top jodis 91, 92,
+  94 (9 leads open via the repeat effect after Saturday's 9).
+  Reports and dashboard regenerated.
 - Reports, charts and dashboard regenerated 2026-12-19.
 - Tests: `cd pattern-math && python3 -m unittest discover -s tests`
 - Full pipeline: `cd pattern-math && python3 run.py`
@@ -80,10 +96,38 @@ ank prediction.
 - Standing instruction from Akshay (2026-12-19): every finding and
   update gets documented and pushed to GitHub each time.
 
+- Least-bet follow-up research saved at
+  `pattern-math/docs/least-bet-popularity-research.md`. Strongest
+  operator evidence: Supreme Court of India, Zakir Abdul Mirajkar v.
+  State of Maharashtra (24 Aug 2022) records the prosecution
+  allegation that Mumbai Matka organisers identify the number with
+  the least bets and declare it the winning digit; the judgment
+  decided procedure, not whether rigging happens, and nothing proves
+  it for current Kalyan. No audited draw process found. Our hints
+  (date-root close avoidance, Monday open 1, close 1 commonest) are
+  each ~2.5 sigma, i.e. expected extremes under multiple testing;
+  treat history as exploratory and confirm on other bazars/future
+  data. Even an 8.8% suppressed digit only lifts the average other
+  digit to ~10.13%, below the ~10.53% break-even at 9.5x payout.
+  Popularity proxies encoded in the report (date root, weekday
+  planet/deity, lucky/unlucky, moolank weights, date jodis, doubles,
+  786/108/143, festival tithi). Loading-ank meters publish no
+  methodology and look modelled, not measured; test prospectively
+  only. Ranked pre-registerable plan: prospective guessing-set
+  avoidance, prospective loading, weekday-planet pooled, date-root
+  pooled on untouched data, lucky/unlucky constants, panna-type mix
+  diagnostic, red/date jodi shares, festival pooled. Power: a
+  10%->8.8% effect needs ~4,900 sessions to detect, so pool bazars
+  or accept only large effects are detectable.
+
 ## Next steps when resuming
 
-1. Fetch latest data and check the 2026-12-19 result against both
-   predictions; confirm the scoreboard updated.
+1. Done 2026-12-19 evening: result 180-99-450 verified against both
+   predictions (see above), scoreboard updated, Monday 2026-12-21
+   prediction logged. Next: check that Monday result when it lands.
+   GitHub push of the least-bet doc + this update is still pending
+   the approval card already shown to Akshay; do not re-ask or
+   re-run until he answers it.
 2. Decide: daily scheduled run with the best-3 numbers.
    (GitHub is connected and the 2026-12-19 work was pushed to
    chundya/MatchMaker main as 5f99fa8, except the four chart PNGs,
