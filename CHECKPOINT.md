@@ -40,6 +40,46 @@ ank prediction.
 - Full pipeline: `cd pattern-math && python3 run.py`
 - Model evaluation: `cd pattern-math && python3 model_eval.py`
 
+## Research findings (2026-12-19)
+
+- Full web research on Kalyan guessing maths saved at
+  `pattern-math/docs/guessing-methods-research.md` (also built into a
+  "Kalyan Guessing Methods Research" page for Akshay). Headline: no
+  credible evidence any chart formula, tipster, app, forum, channel
+  or Telegram source beats fair-random baselines; no complete
+  immutable timestamped track record found anywhere. Apparent hits
+  are explained by coverage (a 4-digit set hits open-or-close 64% by
+  chance), flexible after-the-fact scoring, and winner-only
+  celebration. 33 claimed rules catalogued with implementable
+  definitions; ranked backtest queue: published free-guessing
+  recipe, persistence/cut transitions, Sadar/final/berij, hot vs
+  cold/due top-3, weekday/line lags, family/count/red persistence,
+  exact jodi repeat/transforms, 143 conditional, date-fix negative
+  control, cross-market earlier-bazar rules. Alternative chart data
+  sources listed there for cross-checking dpbossx (which has wrong
+  date labels and malformed cells).
+- Operator/human factor: no audited official draw procedure found;
+  declaration times differ between sources; "operator picks the
+  least-bet number" is an allegation, not proven for modern Kalyan.
+- Akshay's least-bet / popularity-avoidance hypothesis: if bettors
+  pile onto salient numbers (date digits, weekday/god/planet
+  numbers, published guessing sets) and the operator sees the book,
+  declared numbers should avoid the popular ones. Quick tests on the
+  4,142 draws: close ank = date digit-sum only 8.79% (8.5% in
+  2013-19, 9.08% in 2020-26) and = date unit digit 9.34%, while
+  open matches the date at ~10.2%; Monday open ank 1 only 7.15%
+  with 0 at 12.41%, consistent across eras; weekday planet-number
+  matching ~10.1% open / 9.4% close; overall open 1 rarest (9.01%)
+  but close 1 commonest (11.23%). Hints, not proof; multiple-testing
+  caution applies. Test properly with pre-registered popularity
+  proxies: date digits, weekday/god numbers, festivals, daily
+  archived published guessing sets, loading-ank snapshots. Model
+  form: base frequency minus popularity penalty, walk-forward.
+- The 2026-12-19 prediction was deliberately NOT changed after this
+  research, to keep the test clean.
+- Standing instruction from Akshay (2026-12-19): every finding and
+  update gets documented and pushed to GitHub each time.
+
 ## Next steps when resuming
 
 1. Fetch latest data and check the 2026-12-19 result against both
@@ -49,6 +89,9 @@ ank prediction.
    chundya/MatchMaker main as 5f99fa8, except the four chart PNGs,
    which the snapshot push cannot carry; regenerate them with
    pattern-math/run.py.)
-3. Optional deeper work: human-factor hypotheses (other bazars,
+3. Backtest the ranked rule queue from the research doc, plus the
+   least-bet/popularity-avoidance proxies, pre-registered and
+   walk-forward on the full dataset.
+4. Optional deeper work: human-factor hypotheses (other bazars,
    calendar effects, close conditional on open) tested on holdout;
    betting-book data would be needed for a true operator model.
