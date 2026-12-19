@@ -120,6 +120,18 @@ ank prediction.
   10%->8.8% effect needs ~4,900 sessions to detect, so pool bazars
   or accept only large effects are detectable.
 
+- One-year rules backtest run 2026-12-19 (Akshay's chosen window;
+  302 draws, walk-forward; `pattern-math/rules_backtest.py`, results
+  in `pattern-math/docs/backtest-last-year-2026-12-19.md`). Current
+  ensemble strongest top-3 overall (open 34.8%, close 33.1% vs 30%).
+  Repeat-open 12.9%, hot30-open 35.8% (hot close below baseline),
+  least-bet top-3 33.1/33.8 with close avoiding date digits
+  (7.6%/7.0% vs 10%), 143 conditional 25.8% vs 20% (n=89). Weak:
+  Sadar, cut transitions, same-weekday repeats, cold/due open,
+  weekday frequency. No model change from one window; confirm
+  hot30-open, least-bet exclusion and 143 across eras first.
+  Akshay prefers recent-window backtests over old-data tests.
+
 ## Next steps when resuming
 
 1. Done 2026-12-19 evening: result 180-99-450 verified against both
