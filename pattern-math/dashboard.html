@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern-Math · Kalyan Predictor</title>
+<style>
+  :root {
+    --bg: #0e1116; --card: #171c24; --line: #262e3a;
+    --text: #e6ebf2; --dim: #8b96a5; --accent: #4da3ff;
+    --good: #3fb96f; --bad: #e05656;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text);
+         font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+         padding: 24px; max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 22px; } h2 { font-size: 16px; color: var(--accent);
+       margin: 28px 0 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .muted { color: var(--dim); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+          gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line);
+          border-radius: 12px; padding: 16px; }
+  .big { font-size: 34px; font-weight: 700; letter-spacing: .08em; }
+  .rank { display: inline-block; background: #232b37; border: 1px solid var(--line);
+          border-radius: 8px; padding: 6px 12px; margin: 3px 6px 3px 0;
+          font-weight: 600; font-size: 18px; }
+  .rank small { color: var(--dim); font-weight: 400; margin-left: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--dim); font-weight: 600; }
+  .hit { color: var(--good); font-weight: 700; }
+  .miss { color: var(--bad); font-weight: 700; }
+  .note { border-left: 3px solid var(--accent); padding: 8px 12px;
+          background: #131a24; border-radius: 0 8px 8px 0; margin: 12px 0;
+          font-size: 13px; color: var(--dim); }
+  .bar { height: 10px; background: var(--accent); border-radius: 5px;
+         min-width: 2px; }
+  .barrow { display: grid; grid-template-columns: 24px 1fr 52px;
+            gap: 8px; align-items: center; margin: 3px 0; }
+  .barrow .d { color: var(--dim); font-weight: 600; text-align: center; }
+  .barwrap { background: #202734; border-radius: 5px; overflow: hidden; }
+  .barrow .p { color: var(--dim); font-size: 12px; text-align: right; }
+  .jgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .jcell { background: #232b37; border: 1px solid var(--line); border-radius: 10px;
+           text-align: center; padding: 10px 4px; }
+  .jcell b { font-size: 20px; letter-spacing: .1em; }
+  .jcell small { color: var(--dim); display: block; }
+  .jcell.first { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<h1>Pattern-Math · Kalyan Predictor</h1>
+<p class="muted">Generated 2026-10-29 19:42 · data through last stored draw · single bazar</p>
+
+<div class="note">
+  Honest baseline: each ank guess has a 10% chance (30% for top-3, 50% for
+  top-5); each jodi 1% (9% for the 9-grid). If draws are independent no
+  method beats this persistently — the scoreboard below tracks whether ours
+  does. Predictions are <b>not</b> guarantees.
+</div>
+
+<h2>Next draw prediction · 2026-10-30</h2>
+<div class="grid">
+  <div class="card">
+    <div class="muted">OPEN anks — best of 3</div>
+    <div><span class="rank">1<small>p=0.120</small></span><span class="rank">0<small>p=0.118</small></span><span class="rank">9<small>p=0.116</small></span></div>
+  </div>
+  <div class="card">
+    <div class="muted">CLOSE anks — best of 3</div>
+    <div><span class="rank">0<small>p=0.129</small></span><span class="rank">5<small>p=0.107</small></span><span class="rank">8<small>p=0.107</small></span></div>
+  </div>
+  <div class="card" style="grid-column: 1/-1;">
+    <div class="muted">Best-9 jodi grid (open × close, ranked by combined weight)</div>
+    <div class="jgrid" style="margin-top:10px"><div class="jcell first"><b>10</b><small>w=0.0154</small></div><div class="jcell"><b>00</b><small>w=0.0152</small></div><div class="jcell"><b>90</b><small>w=0.0150</small></div><div class="jcell"><b>15</b><small>w=0.0129</small></div><div class="jcell"><b>18</b><small>w=0.0128</small></div><div class="jcell"><b>05</b><small>w=0.0126</small></div><div class="jcell"><b>08</b><small>w=0.0126</small></div><div class="jcell"><b>95</b><small>w=0.0125</small></div><div class="jcell"><b>98</b><small>w=0.0124</small></div></div>
+  </div>
+</div>
+
+<h2>Ensemble ank probabilities (all methods blended)</h2>
+<div class="grid">
+  <div class="card"><div class="muted">OPEN ank 0–9</div><div id="openbars"></div></div>
+  <div class="card"><div class="muted">CLOSE ank 0–9</div><div id="closebars"></div></div>
+</div>
+
+<h2>Method-by-method top-3</h2>
+<div class="card"><table><tr><th>method</th><th>open top-3</th><th>close top-3</th></tr>
+<tr><td><code>freq</code></td><td>9, 3, 1</td><td>8, 4, 5</td></tr>
+<tr><td><code>recency</code></td><td>0, 8, 3</td><td>0, 9, 7</td></tr>
+<tr><td><code>markov</code></td><td>1, 6, 9</td><td>1, 5, 8</td></tr>
+<tr><td><code>dayfreq</code></td><td>5, 9, 8</td><td>4, 2, 3</td></tr>
+<tr><td><code>family</code></td><td>9, 3, 1</td><td>8, 4, 5</td></tr>
+</table></div>
+
+<h2>Recent draws (latest 30)</h2>
+<div class="card">
+<table>
+<tr><th>date</th><th>day</th><th>open panna</th><th>open ank</th><th>jodi</th><th>close ank</th><th>close panna</th></tr>
+<table><tr><th>date</th><th>day</th><th>open</th><th>o-ank</th><th>jodi</th><th>c-ank</th><th>close</th></tr>
+<tr><td>2026-10-29</td><td>Thu</td><td>130</td><td><b>4</b></td><td><b>48</b></td><td><b>8</b></td><td>558</td></tr>
+<tr><td>2026-10-28</td><td>Wed</td><td>178</td><td><b>6</b></td><td><b>64</b></td><td><b>4</b></td><td>130</td></tr>
+<tr><td>2026-10-27</td><td>Tue</td><td>358</td><td><b>6</b></td><td><b>63</b></td><td><b>3</b></td><td>238</td></tr>
+<tr><td>2026-10-26</td><td>Mon</td><td>259</td><td><b>6</b></td><td><b>68</b></td><td><b>8</b></td><td>170</td></tr>
+<tr><td>2026-10-24</td><td>Sat</td><td>289</td><td><b>9</b></td><td><b>91</b></td><td><b>1</b></td><td>146</td></tr>
+<tr><td>2026-10-23</td><td>Fri</td><td>359</td><td><b>7</b></td><td><b>73</b></td><td><b>3</b></td><td>247</td></tr>
+<tr><td>2026-10-22</td><td>Thu</td><td>245</td><td><b>1</b></td><td><b>12</b></td><td><b>2</b></td><td>129</td></tr>
+<tr><td>2026-10-21</td><td>Wed</td><td>135</td><td><b>9</b></td><td><b>95</b></td><td><b>5</b></td><td>140</td></tr>
+<tr><td>2026-10-20</td><td>Tue</td><td>399</td><td><b>1</b></td><td><b>16</b></td><td><b>6</b></td><td>277</td></tr>
+<tr><td>2026-10-19</td><td>Mon</td><td>159</td><td><b>5</b></td><td><b>58</b></td><td><b>8</b></td><td>170</td></tr>
+<tr><td>2026-10-17</td><td>Sat</td><td>250</td><td><b>7</b></td><td><b>77</b></td><td><b>7</b></td><td>359</td></tr>
+<tr><td>2026-10-16</td><td>Fri</td><td>227</td><td><b>1</b></td><td><b>18</b></td><td><b>8</b></td><td>468</td></tr>
+<tr><td>2026-10-15</td><td>Thu</td><td>390</td><td><b>2</b></td><td><b>26</b></td><td><b>6</b></td><td>466</td></tr>
+<tr><td>2026-10-14</td><td>Wed</td><td>234</td><td><b>9</b></td><td><b>91</b></td><td><b>1</b></td><td>335</td></tr>
+<tr><td>2026-10-13</td><td>Tue</td><td>148</td><td><b>3</b></td><td><b>34</b></td><td><b>4</b></td><td>220</td></tr>
+<tr><td>2026-10-12</td><td>Mon</td><td>159</td><td><b>5</b></td><td><b>55</b></td><td><b>5</b></td><td>690</td></tr>
+<tr><td>2026-10-10</td><td>Sat</td><td>359</td><td><b>7</b></td><td><b>78</b></td><td><b>8</b></td><td>567</td></tr>
+<tr><td>2026-10-09</td><td>Fri</td><td>490</td><td><b>3</b></td><td><b>39</b></td><td><b>9</b></td><td>270</td></tr>
+<tr><td>2026-10-08</td><td>Thu</td><td>258</td><td><b>5</b></td><td><b>56</b></td><td><b>6</b></td><td>150</td></tr>
+<tr><td>2026-10-07</td><td>Wed</td><td>456</td><td><b>5</b></td><td><b>54</b></td><td><b>4</b></td><td>130</td></tr>
+<tr><td>2026-10-06</td><td>Tue</td><td>167</td><td><b>4</b></td><td><b>47</b></td><td><b>7</b></td><td>115</td></tr>
+<tr><td>2026-10-05</td><td>Mon</td><td>678</td><td><b>1</b></td><td><b>16</b></td><td><b>6</b></td><td>457</td></tr>
+<tr><td>2026-10-03</td><td>Sat</td><td>234</td><td><b>9</b></td><td><b>98</b></td><td><b>8</b></td><td>350</td></tr>
+<tr><td>2026-10-02</td><td>Fri</td><td>378</td><td><b>8</b></td><td><b>84</b></td><td><b>4</b></td><td>347</td></tr>
+<tr><td>2026-10-01</td><td>Thu</td><td>399</td><td><b>1</b></td><td><b>18</b></td><td><b>8</b></td><td>567</td></tr>
+<tr><td>2026-09-30</td><td>Wed</td><td>477</td><td><b>8</b></td><td><b>88</b></td><td><b>8</b></td><td>369</td></tr>
+<tr><td>2026-09-29</td><td>Tue</td><td>147</td><td><b>2</b></td><td><b>22</b></td><td><b>2</b></td><td>679</td></tr>
+<tr><td>2026-09-28</td><td>Mon</td><td>560</td><td><b>1</b></td><td><b>17</b></td><td><b>7</b></td><td>700</td></tr>
+<tr><td>2026-09-26</td><td>Sat</td><td>290</td><td><b>1</b></td><td><b>16</b></td><td><b>6</b></td><td>114</td></tr>
+<tr><td>2026-09-25</td><td>Fri</td><td>156</td><td><b>2</b></td><td><b>27</b></td><td><b>7</b></td><td>133</td></tr>
+</table>
+</table>
+</div>
+
+<h2>Prediction scoreboard (auto-confirmed)</h2>
+<div class="card">
+<table><tr><th>metric</th><th>hits</th><th>trials</th><th>accuracy</th><th>baseline</th></tr>
+<tr><td>open in top-3</td><td>1</td><td>1</td><td><b>100.0%</b></td><td>30%</td></tr>
+<tr><td>close in top-3</td><td>0</td><td>1</td><td><b>0.0%</b></td><td>30%</td></tr>
+<tr><td>jodi in top-9</td><td>0</td><td>1</td><td><b>0.0%</b></td><td>9%</td></tr>
+<tr><td>jodi exact (top-1)</td><td>0</td><td>1</td><td><b>0.0%</b></td><td>1%</td></tr>
+</table><p class='muted' style='margin-top:8px'>Confirmed predictions auto-fill when the site publishes the draw.</p>
+</div>
+
+<script>
+const DATA = {"generated": "2026-10-29 19:42", "target": "2026-10-30", "open_top": [1, 0, 9], "close_top": [0, 5, 8], "jodis": [{"jodi": 10, "w": 0.015447}, {"jodi": 0, "w": 0.015159}, {"jodi": 90, "w": 0.014986}, {"jodi": 15, "w": 0.012884}, {"jodi": 18, "w": 0.012825}, {"jodi": 5, "w": 0.012644}, {"jodi": 8, "w": 0.012586}, {"jodi": 95, "w": 0.0125}, {"jodi": 98, "w": 0.012442}], "ensemble": {"open": [0.1177, 0.1199, 0.0951, 0.1137, 0.0611, 0.0955, 0.094, 0.0884, 0.0982, 0.1163], "close": [0.1288, 0.1022, 0.0823, 0.0901, 0.091, 0.1074, 0.0982, 0.0981, 0.107, 0.0948]}, "methods": {"freq": {"open": [0.1, 0.1195, 0.0951, 0.1341, 0.0415, 0.0854, 0.1049, 0.1049, 0.0707, 0.1439], "close": [0.0854, 0.1, 0.0805, 0.1, 0.1195, 0.1098, 0.1049, 0.1049, 0.1341, 0.061]}, "recency": {"open": [0.2581, 0.0645, 0.1129, 0.129, 0.0161, 0.0887, 0.0242, 0.0565, 0.2016, 0.0484], "close": [0.3482, 0.0536, 0.0714, 0.0357, 0.0268, 0.0804, 0.0893, 0.1071, 0.0179, 0.1696]}, "markov": {"open": [0.0733, 0.18, 0.0867, 0.0733, 0.1, 0.1, 0.1267, 0.0733, 0.0733, 0.1133], "close": [0.0824, 0.1374, 0.0714, 0.0934, 0.0604, 0.1264, 0.0934, 0.0934, 0.1264, 0.1154]}, "dayfreq": {"open": [0.0923, 0.0942, 0.0903, 0.1022, 0.0982, 0.12, 0.0883, 0.0962, 0.1042, 0.1141], "close": [0.098, 0.1059, 0.1099, 0.1099, 0.1178, 0.102, 0.096, 0.0802, 0.096, 0.0842]}, "family": {"open": [0.1, 0.1195, 0.0951, 0.1341, 0.0415, 0.0854, 0.1049, 0.1049, 0.0707, 0.1439], "close": [0.0854, 0.1, 0.0805, 0.1, 0.1195, 0.1098, 0.1049, 0.1049, 0.1341, 0.061]}}, "recent": [{"date": "2026-09-25", "day": "Fri", "open": "156", "jodi": "27", "close": "133", "o_ank": 2, "c_ank": 7}, {"date": "2026-09-26", "day": "Sat", "open": "290", "jodi": "16", "close": "114", "o_ank": 1, "c_ank": 6}, {"date": "2026-09-28", "day": "Mon", "open": "560", "jodi": "17", "close": "700", "o_ank": 1, "c_ank": 7}, {"date": "2026-09-29", "day": "Tue", "open": "147", "jodi": "22", "close": "679", "o_ank": 2, "c_ank": 2}, {"date": "2026-09-30", "day": "Wed", "open": "477", "jodi": "88", "close": "369", "o_ank": 8, "c_ank": 8}, {"date": "2026-10-01", "day": "Thu", "open": "399", "jodi": "18", "close": "567", "o_ank": 1, "c_ank": 8}, {"date": "2026-10-02", "day": "Fri", "open": "378", "jodi": "84", "close": "347", "o_ank": 8, "c_ank": 4}, {"date": "2026-10-03", "day": "Sat", "open": "234", "jodi": "98", "close": "350", "o_ank": 9, "c_ank": 8}, {"date": "2026-10-05", "day": "Mon", "open": "678", "jodi": "16", "close": "457", "o_ank": 1, "c_ank": 6}, {"date": "2026-10-06", "day": "Tue", "open": "167", "jodi": "47", "close": "115", "o_ank": 4, "c_ank": 7}, {"date": "2026-10-07", "day": "Wed", "open": "456", "jodi": "54", "close": "130", "o_ank": 5, "c_ank": 4}, {"date": "2026-10-08", "day": "Thu", "open": "258", "jodi": "56", "close": "150", "o_ank": 5, "c_ank": 6}, {"date": "2026-10-09", "day": "Fri", "open": "490", "jodi": "39", "close": "270", "o_ank": 3, "c_ank": 9}, {"date": "2026-10-10", "day": "Sat", "open": "359", "jodi": "78", "close": "567", "o_ank": 7, "c_ank": 8}, {"date": "2026-10-12", "day": "Mon", "open": "159", "jodi": "55", "close": "690", "o_ank": 5, "c_ank": 5}, {"date": "2026-10-13", "day": "Tue", "open": "148", "jodi": "34", "close": "220", "o_ank": 3, "c_ank": 4}, {"date": "2026-10-14", "day": "Wed", "open": "234", "jodi": "91", "close": "335", "o_ank": 9, "c_ank": 1}, {"date": "2026-10-15", "day": "Thu", "open": "390", "jodi": "26", "close": "466", "o_ank": 2, "c_ank": 6}, {"date": "2026-10-16", "day": "Fri", "open": "227", "jodi": "18", "close": "468", "o_ank": 1, "c_ank": 8}, {"date": "2026-10-17", "day": "Sat", "open": "250", "jodi": "77", "close": "359", "o_ank": 7, "c_ank": 7}, {"date": "2026-10-19", "day": "Mon", "open": "159", "jodi": "58", "close": "170", "o_ank": 5, "c_ank": 8}, {"date": "2026-10-20", "day": "Tue", "open": "399", "jodi": "16", "close": "277", "o_ank": 1, "c_ank": 6}, {"date": "2026-10-21", "day": "Wed", "open": "135", "jodi": "95", "close": "140", "o_ank": 9, "c_ank": 5}, {"date": "2026-10-22", "day": "Thu", "open": "245", "jodi": "12", "close": "129", "o_ank": 1, "c_ank": 2}, {"date": "2026-10-23", "day": "Fri", "open": "359", "jodi": "73", "close": "247", "o_ank": 7, "c_ank": 3}, {"date": "2026-10-24", "day": "Sat", "open": "289", "jodi": "91", "close": "146", "o_ank": 9, "c_ank": 1}, {"date": "2026-10-26", "day": "Mon", "open": "259", "jodi": "68", "close": "170", "o_ank": 6, "c_ank": 8}, {"date": "2026-10-27", "day": "Tue", "open": "358", "jodi": "63", "close": "238", "o_ank": 6, "c_ank": 3}, {"date": "2026-10-28", "day": "Wed", "open": "178", "jodi": "64", "close": "130", "o_ank": 6, "c_ank": 4}, {"date": "2026-10-29", "day": "Thu", "open": "130", "jodi": "48", "close": "558", "o_ank": 4, "c_ank": 8}], "scoreboard": [{"metric": "open in top-3", "hits": 1, "trials": 1, "acc": "100.0%"}, {"metric": "close in top-3", "hits": 0, "trials": 1, "acc": "0.0%"}, {"metric": "jodi in top-9", "hits": 0, "trials": 1, "acc": "0.0%"}, {"metric": "jodi exact (top-1)", "hits": 0, "trials": 1, "acc": "0.0%"}], "log": [{"target_date": "2026-10-26", "predicted_at": "2026-10-29 19:17", "open_top": "0|3|6", "close_top": "0|4|5", "jodis": "0|4|30|60|34|64|5|35|65", "actual_open": "6", "actual_close": "8", "actual_jodi": "68", "open_hit": "1", "close_hit": "0", "jodi_in9": "0", "jodi_exact": "0"}]};
+
+function bars(elId, arr, top) {
+  const el = document.getElementById(elId);
+  const max = Math.max(...arr);
+  el.innerHTML = arr.map((p, d) => {
+    const isTop = top.includes(d);
+    return `<div class="barrow">
+      <span class="d" style="${isTop ? 'color:var(--accent)' : ''}">${d}</span>
+      <span class="barwrap"><span class="bar" style="width:${(p / max * 100).toFixed(1)}%;${isTop ? '' : 'opacity:.45'}"></span></span>
+      <span class="p">${(p * 100).toFixed(1)}%</span>
+    </div>`;
+  }).join('');
+}
+bars('openbars', DATA.ensemble.open, DATA.open_top);
+bars('closebars', DATA.ensemble.close, DATA.close_top);
+</script>
+</body>
+</html>
