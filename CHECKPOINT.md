@@ -44,9 +44,11 @@ ank prediction.
 
 1. Fetch latest data and check the 2026-12-19 result against both
    predictions; confirm the scoreboard updated.
-2. Decide: daily scheduled run with the best-3 numbers, and/or
-   connect GitHub to push these changes to the repo (currently only
-   committed locally in Muse's workspace).
+2. Decide: daily scheduled run with the best-3 numbers.
+   (GitHub is connected and the 2026-12-19 work was pushed to
+   chundya/MatchMaker main as 5f99fa8, except the four chart PNGs,
+   which the snapshot push cannot carry; regenerate them with
+   pattern-math/run.py.)
 3. Optional deeper work: human-factor hypotheses (other bazars,
    calendar effects, close conditional on open) tested on holdout;
    betting-book data would be needed for a true operator model.
