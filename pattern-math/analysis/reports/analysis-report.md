@@ -1,6 +1,6 @@
 # Kalyan Panel Chart — Pattern & Math Analysis
 
-*Generated: 2026-10-29 19:42 · Draws analyzed: 3190 · Range: 2012-12-31 → 2026-10-29*
+*Generated: 2026-12-19 15:09 · Draws analyzed: 4142 · Range: 2012-12-31 → 2026-12-18*
 
 > **Honesty note:** each draw is an independent random event. The stats
 > below describe the historical record; they cannot predict future draws.
@@ -11,10 +11,10 @@
 
 | metric | value |
 |---|---|
-| draws analyzed | 3190 |
-| date range | 2012-12-31 to 2026-10-29 |
-| even / odd jodis | 1599 / 1591 (50.1% even) |
-| mean digit-sum | 9.05 |
+| draws analyzed | 4142 |
+| date range | 2012-12-31 to 2026-12-18 |
+| even / odd jodis | 2086 / 2056 (50.4% even) |
+| mean digit-sum | 8.99 |
 
 ## 2. Randomness tests (chi-square)
 
@@ -25,8 +25,8 @@ history is statistically consistent with a fair random draw.
 
 | test | chi2 | df | p-value | verdict |
 |---|---|---|---|---|
-| first digit (0-9) | 11.49 | 9 | 0.243 | uniform-consistent |
-| jodi (00-99) | 86.30 | 99 | 0.815 | uniform-consistent |
+| first digit (0-9) | 10.14 | 9 | 0.339 | uniform-consistent |
+| jodi (00-99) | 81.47 | 99 | 0.900 | uniform-consistent |
 
 ## 3. Frequencies
 
@@ -34,31 +34,31 @@ history is statistically consistent with a fair random draw.
 
 | jodi | count |
 |---|---|
-| 31 | 45 |
-| 22 | 43 |
-| 81 | 42 |
-| 68 | 40 |
-| 41 | 40 |
-| 58 | 39 |
-| 62 | 39 |
-| 73 | 39 |
-| 51 | 38 |
-| 99 | 38 |
+| 31 | 56 |
+| 51 | 54 |
+| 58 | 51 |
+| 6 | 51 |
+| 62 | 50 |
+| 97 | 50 |
+| 91 | 50 |
+| 4 | 50 |
+| 52 | 49 |
+| 41 | 49 |
 
 ### Coldest 10 jodis
 
 | jodi | count |
 |---|---|
-| 13 | 10 |
-| 10 | 19 |
-| 85 | 23 |
-| 36 | 23 |
-| 44 | 24 |
-| 40 | 24 |
-| 25 | 25 |
-| 75 | 25 |
-| 47 | 25 |
-| 29 | 25 |
+| 13 | 22 |
+| 10 | 24 |
+| 36 | 29 |
+| 50 | 29 |
+| 86 | 30 |
+| 85 | 31 |
+| 47 | 32 |
+| 9 | 32 |
+| 23 | 34 |
+| 32 | 35 |
 
 ## 4. Gaps (recurrence intervals)
 
@@ -67,23 +67,23 @@ appearances, versus how many draws since the last one.
 
 | jodi | appearances | mean gap | max gap | draws since last |
 |---|---|---|---|---|
-| 31 | 45 | 70.45 | 319 | 58 |
-| 22 | 43 | 74.48 | 435 | 26 |
-| 81 | 42 | 74.00 | 281 | 67 |
-| 68 | 40 | 81.03 | 468 | 3 |
-| 41 | 40 | 71.85 | 305 | 339 |
+| 31 | 56 | 74.55 | 307 | 10 |
+| 51 | 54 | 74.66 | 278 | 184 |
+| 58 | 51 | 80.96 | 339 | 44 |
+| 6 | 51 | 77.94 | 412 | 136 |
+| 62 | 50 | 82.41 | 561 | 1 |
 
 ## 5. Streaks
 
-Runs of consecutive draws with jodi >= 50: 788 runs, mean length 2.09, longest 10.
+Runs of consecutive draws with jodi >= 50: 1024 runs, mean length 2.07, longest 10.
 
 ## 6. Band transitions (Markov, first order)
 
 | from \ to | M | L | H |
 |---|---|---|---|
-| M | 35.2% | 30.6% | 34.2% |
-| L | 32.1% | 33.0% | 34.9% |
-| H | 32.6% | 32.2% | 35.3% |
+| M | 34.9% | 31.5% | 33.6% |
+| L | 32.1% | 33.5% | 34.4% |
+| H | 33.4% | 31.6% | 35.0% |
 
 Under independence every row would be ~33/33/33. Larger deviations are
 worth checking with the chi-square test above before believing them.
@@ -96,8 +96,8 @@ past and is scored on the *next* draw. The baseline hit-rate is
 
 | rule | trials | hits | hit rate | baseline | edge |
 |---|---|---|---|---|---|
-| hot numbers (top 5) | 3090 | 162 | 5.2% | 5.0% | 0.2% |
-| same band as last | 3090 | 1069 | 34.6% | 33.3% | 1.2% |
+| hot numbers (top 5) | 4042 | 207 | 5.1% | 5.0% | 0.1% |
+| same band as last | 4042 | 1395 | 34.5% | 33.3% | 1.2% |
 
 An 'edge' reliably above zero across many trials would be evidence of a
 real pattern. On fair random data the edge fluctuates around zero.

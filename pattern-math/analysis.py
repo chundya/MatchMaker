@@ -31,7 +31,9 @@ PANNA_SET = {f"{i:02d}" for i in range(100) if i % 111 != 0}  # 00..99 minus tri
 def load_rows():
     with open(CSV_PATH, newline="", encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["jodi"]]
-    rows.sort(key=lambda r: r["date"])
+    # Preserve file order: it is the true draw sequence. Sorting by date
+    # would misplace the source site's wrong-year weeks (e.g. Jan 2019
+    # labelled 2018) a year earlier and scramble every sequence statistic.
     return rows
 
 

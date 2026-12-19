@@ -119,37 +119,80 @@ def load_existing() -> set:
         return {r["date"] for r in csv.DictReader(f)}
 
 
-def save(weeks, keep_recent=8):
-    """Append only genuinely new draws; keep history.json small.
+def _clean(row):
+    return {k: (row.get(k) or "") for k in ("date", "day", "open", "jodi", "close")}
 
-    The CSV is the append-only source of truth. history.json only needs the
-    recent weeks (the last `keep_recent`), so re-runs don't rewrite a
-    300 KB file of data we already have.
+
+def _has_result(row):
+    return bool(row.get("jodi"))
+
+
+def _key(row):
+    return (row["date"], row["day"], row["open"], row["jodi"], row["close"])
+
+
+def save(weeks, keep_recent=8, today=None):
+    """Merge fetched draws into the CSV; keep history.json small.
+
+    The fetched chart is the full history in true sequence order, so the
+    merged CSV follows that order. This matters twice over:
+    - The old append-only logic only added dates after the last stored
+      date, so a three-year gap in the middle of the dataset
+      (2023-04-17 to 2026-04-25) could never be filled.
+    - The source site has some weeks with wrong years, so sequence order
+      is trustworthy while sorting by date is not.
+
+    Blank placeholder rows for today/future (draw not yet published) are
+    never stored: storing one used to block that date forever. Historical
+    blank rows are kept as a record of closures/missing days. Stored
+    completed rows that the site no longer shows are preserved.
+    Returns (added_or_filled, total_fetched_draws).
     """
     DATA_DIR.mkdir(exist_ok=True)
-    existing = load_existing()
-    rows = list(flatten(weeks))
-    new_rows = [r for r in rows if r["date"] not in existing]
+    today = today or datetime.now().strftime("%Y-%m-%d")
+    rows = [_clean(r) for r in flatten(weeks)]
 
-    # only append chronologically-new (past) draws; never rewrite the past
-    if new_rows:
-        last_existing = max(existing) if existing else ""
-        new_rows = sorted((r for r in new_rows if r["date"] > last_existing),
-                          key=lambda r: r["date"])
-        if new_rows:
-            is_new_file = not CSV_PATH.exists()
-            with open(CSV_PATH, "a", newline="", encoding="utf-8") as f:
-                writer = csv.DictWriter(
-                    f, fieldnames=["date", "day", "open", "jodi", "close"])
-                if is_new_file:
-                    writer.writeheader()
-                writer.writerows(new_rows)
+    existing_rows = []
+    if CSV_PATH.exists():
+        with open(CSV_PATH, newline="", encoding="utf-8") as f:
+            existing_rows = [_clean(r) for r in csv.DictReader(f)]
+    existing_keys = {_key(r) for r in existing_rows}
+
+    merged, seen = [], set()
+    for r in rows:
+        if not _has_result(r) and r["date"] >= today:
+            continue  # unpublished placeholder; do not store
+        if _key(r) in seen:
+            continue
+        seen.add(_key(r))
+        merged.append(r)
+
+    # Preserve any stored completed rows the site no longer shows,
+    # keeping them at the end they belong to by date.
+    orphans = [r for r in existing_rows
+               if _has_result(r) and _key(r) not in seen]
+    if orphans and merged:
+        before = [r for r in orphans if r["date"] < merged[0]["date"]]
+        after = [r for r in orphans if r["date"] >= merged[0]["date"]]
+        merged = before + merged + after
+    elif orphans:
+        merged = orphans
+
+    changed = sum(1 for r in merged if _key(r) not in existing_keys)
+    changed += sum(1 for r in existing_rows if _key(r) not in seen
+                   and not _has_result(r) and r["date"] >= today)
+
+    if merged != existing_rows or not CSV_PATH.exists():
+        with open(CSV_PATH, "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(
+                f, fieldnames=["date", "day", "open", "jodi", "close"])
+            writer.writeheader()
+            writer.writerows(merged)
 
     with open(JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(weeks[-keep_recent:], f, indent=1)
 
-    return len(new_rows), len(rows)
-
+    return changed, len(rows)
 
 def main():
     html = fetch_html()
@@ -158,7 +201,7 @@ def main():
         print("ERROR: no rows parsed", file=sys.stderr)
         return 1
     added, total = save(weeks)
-    print(f"fetched {len(weeks)} weeks ({total} draws); added {added} new draws")
+    print(f"fetched {len(weeks)} weeks ({total} draws); added/filled {added} draws")
     return 0
 
 

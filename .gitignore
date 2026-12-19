@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+pattern-math/env.sh
+.DS_Store

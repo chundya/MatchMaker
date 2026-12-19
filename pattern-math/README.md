@@ -11,7 +11,9 @@ markdown reports and charts.
 | `analysis.py` | the maths: distributions, chi-square, gaps, streaks, Markov transitions, walk-forward backtest |
 | `report.py` | renders `analysis/reports/analysis-report.md` + `analysis/charts/*.png` |
 | `run.py` | one command: fetch → analyze → predict → confirm → dashboard |
-| `predictor.py` | 5 prediction methods + ensemble on open/close anks, walk-forward validation |
+| `predictor.py` | prediction methods + evidence-weighted ensemble on open/close anks, walk-forward validation |
+| `model_eval.py` | walk-forward model comparison by era: log-loss + top-3 vs uniform baseline |
+| `tests/` | regression tests (`python3 -m unittest discover -s tests`) |
 | `predict_report.py` | prediction report + auto-confirm log + accuracy scoreboard |
 | `dashboard.py` | self-contained `dashboard.html` (embeds data; `--serve` for localhost:8765) |
 | `data/kalyan.csv` | stored draw data (append-only) |

@@ -30,7 +30,8 @@ def anks(rows):
     """[(date, open_ank, close_ank)] for valid draws, chronological."""
     out = []
     for r in rows:
-        if r["open"].isdigit() and r["close"].isdigit() and len(r["open"]) == 3:
+        if (r["open"].isdigit() and r["close"].isdigit()
+                and len(r["open"]) == 3 and len(r["close"]) == 3):
             oa = sum(int(c) for c in r["open"]) % 10
             ca = sum(int(c) for c in r["close"]) % 10
             out.append((r["date"], oa, ca))
@@ -47,50 +48,84 @@ def dist_from_counts(counts, total_slots=10):
 # ------------------------------------------------------------- methods
 
 def method_freq(history, lookback=200):
-    h = anks(history)[-lookback:]
+    h = anks(history[-lookback * 2:])[-lookback:]
     return {"open": dist_from_counts(Counter(o for _, o, _ in h)),
             "close": dist_from_counts(Counter(c for _, _, c in h))}
 
 
 def method_recency(history, lookback=200):
     """'Due' theory: longer absent -> higher weight. Pure gambler's fallacy,
-    included because chart analysts use it; validation will judge it."""
-    h = anks(history)[-lookback:]
+    included because chart analysts use it; validation will judge it.
+
+    Weight grows with log(gap) rather than linearly, so the method cannot
+    produce wildly overconfident probabilities, and an ank absent for the
+    whole lookback gets the largest gap (not, as before, a tiny weight).
+    """
+    h = anks(history[-lookback * 2:])[-lookback:]
     pos_o, pos_c = {}, {}
     for i, (_, o, c) in enumerate(h):
         pos_o[o] = i
         pos_c[c] = i
     n = len(h)
-    wo = {d: 1.0 + (n - pos_o.get(d, -1)) if d in pos_o else 2.0 for d in range(10)}
-    wc = {d: 1.0 + (n - pos_c.get(d, -1)) if d in pos_c else 2.0 for d in range(10)}
+
+    def weights(pos):
+        # gap = draws since last seen; never seen -> gap = n + 1 (maximum)
+        return {d: 1.0 + math.log1p(n - pos[d]) if d in pos
+                else 1.0 + math.log1p(n + 1) for d in range(10)}
+
+    wo, wc = weights(pos_o), weights(pos_c)
     so, sc = sum(wo.values()), sum(wc.values())
     return {"open": {d: wo[d] / so for d in range(10)},
             "close": {d: wc[d] / sc for d in range(10)}}
 
 
 def method_markov(history, lookback=400):
-    h = anks(history)[-lookback:]
+    h = anks(history[-lookback * 2:])[-lookback:]
     if len(h) < 2:
         return method_freq(history)
-    counts = {d: Counter() for d in range(10)}
+    # Separate transition tables per side: open->open and close->close
+    # need not share dynamics, and pooling them hid any side-specific
+    # effect (e.g. open anks repeat more often than close anks).
+    counts_o = {d: Counter() for d in range(10)}
+    counts_c = {d: Counter() for d in range(10)}
     for (_, o1, c1), (_, o2, c2) in zip(h, h[1:]):
-        counts[o1][o2] += 1
-        counts[c1][c2] += 1
+        counts_o[o1][o2] += 1
+        counts_c[c1][c2] += 1
     last = h[-1]
-    po = dist_from_counts(counts[last[1]])
-    pc = dist_from_counts(counts[last[2]])
-    return {"open": po, "close": pc}
+    return {"open": dist_from_counts(counts_o[last[1]]),
+            "close": dist_from_counts(counts_c[last[2]])}
+
+
+DAY_ORDER = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+
+
+def next_draw_day(day_label):
+    """Weekday label of the next draw after `day_label` (no Sunday draw)."""
+    if day_label not in DAY_ORDER:
+        return None
+    return DAY_ORDER[(DAY_ORDER.index(day_label) + 1) % len(DAY_ORDER)]
 
 
 def method_dayfreq(history, lookback=500):
-    """Per-weekday frequencies: the target day's own weekday history."""
+    """Per-weekday frequencies: the target day's own weekday history.
+
+    Uses the stored day labels rather than deriving the weekday from the
+    date: the source site has some weeks with wrong years, so labels are
+    more trustworthy than dates, and the day after Saturday is Monday
+    (there is no Sunday draw to aim at).
+    """
     if not history:
         return method_freq(history)
-    # weekday of the draw right after the last history row
-    last_date = date.fromisoformat(history[-1]["date"])
-    target_wd = (last_date + timedelta(days=1)).weekday()  # 0=Mon
-    same_day = [r for r in history if date.fromisoformat(r["date"]).weekday() == target_wd]
-    same_day = same_day[-lookback:]
+    target_day = next_draw_day(history[-1].get("day"))
+    if target_day is None:
+        return method_freq(history)
+    same_day = []
+    for r in reversed(history):
+        if r.get("day") == target_day:
+            same_day.append(r)
+            if len(same_day) >= lookback:
+                break
+    same_day.reverse()
     if len(same_day) < 30:
         return method_freq(history)
     return {"open": dist_from_counts(Counter(sum(int(c) for c in r["open"]) % 10
@@ -102,16 +137,60 @@ def method_dayfreq(history, lookback=500):
 
 
 def method_family(history, lookback=200):
-    """Panna-family recency: which ank-sums appeared in recent pannas."""
+    """Panna digit-composition: human digit taste, mapped to anks.
+
+    Operators/punters favour certain digits inside pannas (e.g. high
+    digits, odd digits). This method measures the digit frequency inside
+    recent pannas, then computes the ank distribution implied by drawing
+    three digits from that frequency distribution (convolution mod 10).
+    Unlike the old version it is genuinely different from `freq`, which
+    counts anks directly.
+    """
     h = history[-lookback:]
-    counts_o, counts_c = Counter(), Counter()
-    for r in h:
-        if r["open"].isdigit() and len(r["open"]) == 3:
-            counts_o[sum(int(c) for c in r["open"]) % 10] += 1
-        if r["close"].isdigit() and len(r["close"]) == 3:
-            counts_c[sum(int(c) for c in r["close"]) % 10] += 1
-    return {"open": dist_from_counts(counts_o),
-            "close": dist_from_counts(counts_c)}
+
+    def implied_ank_dist(field):
+        digits = Counter()
+        for r in h:
+            if r[field].isdigit() and len(r[field]) == 3:
+                digits.update(int(c) for c in r[field])
+        total = sum(digits.values())
+        if not total:
+            return {d: 0.1 for d in range(10)}
+        p = [(digits.get(d, 0) + SMOOTH) / (total + SMOOTH * 10)
+             for d in range(10)]
+        pair = [sum(p[a] * p[(s - a) % 10] for a in range(10))
+                for s in range(10)]
+        dist = [sum(pair[s] * p[(t - s) % 10] for s in range(10))
+                for t in range(10)]
+        return dict(enumerate(dist))
+
+    return {"open": implied_ank_dist("open"),
+            "close": implied_ank_dist("close")}
+
+
+def method_longrun(history):
+    """All-history ank frequencies, shrunk halfway toward uniform.
+
+    Long-run frequencies were the most era-consistent signal in
+    walk-forward evaluation (model_eval.py); shrinkage keeps the
+    probabilities calibrated instead of chasing noise.
+    """
+    base = method_freq(history, lookback=100000)
+    return {side: {d: 0.5 * p + 0.05 for d, p in base[side].items()}
+            for side in ("open", "close")}
+
+
+def method_repeat(history, boost=0.03):
+    """Yesterday's open ank repeats slightly more often than chance
+    (11.3% vs 10% over the full history); close shows no such effect,
+    so only the open side is boosted."""
+    h = anks(history[-4:])
+    out = {"open": {d: 0.1 for d in range(10)},
+           "close": {d: 0.1 for d in range(10)}}
+    if h:
+        out["open"] = {d: 0.1 - boost / 9 for d in range(10)}
+        out["open"][h[-1][1]] = 0.1 + boost
+    return out
 
 
 METHODS = {
@@ -120,11 +199,18 @@ METHODS = {
     "markov": method_markov,
     "dayfreq": method_dayfreq,
     "family": method_family,
+    "longrun": method_longrun,
+    "repeat": method_repeat,
 }
 
-# Default ensemble weights (updated by validate.py tuning if desired)
-WEIGHTS = {"freq": 1.0, "recency": 0.7, "markov": 1.0,
-           "dayfreq": 0.8, "family": 0.9}
+# Ensemble weights chosen by walk-forward evaluation across eras
+# (model_eval.py, 2018-2026, n=2645): long-run frequency + digit-taste
+# family + open-repeat averaged 31.9% top-3 per side vs 30% fair, with
+# log-loss 2.3021 vs 2.3026 uniform. Recency/markov/dayfreq/freq200
+# scored below uniform on log-loss in every era, so they are reported
+# for comparison but given zero ensemble weight.
+WEIGHTS = {"freq": 0.0, "recency": 0.0, "markov": 0.0,
+           "dayfreq": 0.0, "family": 1.0, "longrun": 2.0, "repeat": 1.0}
 
 
 def ensemble(history, weights=None):
@@ -208,21 +294,23 @@ def walk_forward_validate(rows, test_from="2024-01-01", k=3):
     """
     rows = [r for r in rows if r["open"].isdigit() and len(r["open"]) == 3
             and r["close"].isdigit() and len(r["close"]) == 3]
-    truth = {r["date"]: (sum(int(c) for c in r["open"]) % 10,
-                         sum(int(c) for c in r["close"]) % 10) for r in rows}
-    dates = sorted(truth)
-    test_dates = [d for d in dates if d >= test_from]
+    # Index-based walk-forward in file (sequence) order. Comparing dates
+    # would break on the source site's wrong-year weeks and duplicate
+    # dates, leaking/misplacing history.
+    names = list(METHODS) + ["ensemble", "uniform"]
+    scores = {n: {"o1": 0, "o3": 0, "c1": 0, "c3": 0, "n": 0,
+                  "logloss": 0.0} for n in names}
 
-    names = list(METHODS) + ["ensemble"]
-    scores = {n: {"o1": 0, "o3": 0, "c1": 0, "c3": 0, "n": 0} for n in names}
-
-    for d in test_dates:
-        hist = [r for r in rows if r["date"] < d]
-        if len(hist) < 200:
+    for i, row in enumerate(rows):
+        if row["date"] < test_from or i < 200:
             continue
-        to, tc = truth[d]
+        hist = rows[:i]
+        to = sum(int(c) for c in row["open"]) % 10
+        tc = sum(int(c) for c in row["close"]) % 10
         preds = {n: fn(hist) for n, fn in METHODS.items()}
         preds["ensemble"] = ensemble(hist)
+        preds["uniform"] = {"open": {d: 0.1 for d in range(10)},
+                            "close": {d: 0.1 for d in range(10)}}
         for n, pr in preds.items():
             ot, ct = top_k(pr["open"], k), top_k(pr["close"], k)
             scores[n]["o1"] += (to == ot[0])
@@ -230,6 +318,10 @@ def walk_forward_validate(rows, test_from="2024-01-01", k=3):
             scores[n]["c1"] += (tc == ct[0])
             scores[n]["c3"] += (tc in ct)
             scores[n]["n"] += 1
+            # mean log-loss per side; uniform = ln(10) = 2.3026
+            scores[n]["logloss"] += (
+                -math.log(max(pr["open"][to], 1e-12))
+                - math.log(max(pr["close"][tc], 1e-12))) / 2
     return scores
 
 
@@ -237,9 +329,11 @@ if __name__ == "__main__":
     rows = A.load_rows()
     # validate over the last ~2 years of draws
     scores = walk_forward_validate(rows, test_from="2025-01-01")
-    print(f"{'method':10} {'n':>5} {'open@1':>7} {'open@3':>7} {'close@1':>8} {'close@3':>8}")
-    for n, s in sorted(scores.items(), key=lambda kv: -(kv[1]['o3'] + kv[1]['c3'])):
+    print(f"{'method':10} {'n':>5} {'open@1':>7} {'open@3':>7} "
+          f"{'close@1':>8} {'close@3':>8} {'logloss':>8}")
+    for n, s in sorted(scores.items(), key=lambda kv: kv[1]['logloss']):
         if s["n"]:
             print(f"{n:10} {s['n']:>5} {s['o1']/s['n']:>7.1%} {s['o3']/s['n']:>7.1%} "
-                  f"{s['c1']/s['n']:>8.1%} {s['c3']/s['n']:>8.1%}")
-    print("(baselines: @1 = 10%, @3 = 30%)")
+                  f"{s['c1']/s['n']:>8.1%} {s['c3']/s['n']:>8.1%} "
+                  f"{s['logloss']/s['n']:>8.4f}")
+    print("(baselines: @1 = 10%, @3 = 30%, uniform logloss = 2.3026)")

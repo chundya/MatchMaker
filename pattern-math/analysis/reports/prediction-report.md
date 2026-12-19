@@ -1,6 +1,6 @@
 # Prediction Report — Kalyan (single bazar)
 
-*Generated: 2026-10-29 19:42 · Trained on: all draws before 2026-10-30*
+*Generated: 2026-12-19 15:09 · Trained on: all draws before 2026-12-19*
 
 > **Read this first:** under fair-random conditions each ank has a
 > 10% chance per guess (30% for top-3, 50% for top-5) and each jodi
@@ -8,66 +8,76 @@
 > do better than this persistently. The scoreboard at the bottom
 > measures whether our predictions actually do — honestly.
 
-## Target: next draw — **2026-10-30**
+## Target: next draw — **2026-12-19**
 
-### Best-3 open anks: **1, 0, 9**
-### Best-3 close anks: **0, 5, 8**
+### Best-3 open anks: **8, 9, 5**
+### Best-3 close anks: **1, 2, 4**
 
 ### Best-9 jodi grid (top-3 open × top-3 close, ranked by probability)
 
 | rank | jodi | relative weight |
 |---|---|---|
-| 1 | **10** | 0.01545 |
-| 2 | **00** | 0.01516 |
-| 3 | **90** | 0.01499 |
-| 4 | **15** | 0.01288 |
-| 5 | **18** | 0.01283 |
-| 6 | **05** | 0.01264 |
-| 7 | **08** | 0.01259 |
-| 8 | **95** | 0.01250 |
-| 9 | **98** | 0.01244 |
+| 1 | **81** | 0.01099 |
+| 2 | **82** | 0.01085 |
+| 3 | **84** | 0.01079 |
+| 4 | **91** | 0.01046 |
+| 5 | **51** | 0.01034 |
+| 6 | **92** | 0.01033 |
+| 7 | **94** | 0.01027 |
+| 8 | **52** | 0.01021 |
+| 9 | **54** | 0.01015 |
 
 ## Method-by-method logic
 
 ### `freq`
 
-- open top-3: [9, 3, 1] (p = 0.144, 0.134, 0.120)
-- close top-3: [8, 4, 5] (p = 0.134, 0.120, 0.110)
+- open top-3: [7, 3, 9] (p = 0.129, 0.124, 0.124)
+- close top-3: [4, 8, 3] (p = 0.129, 0.120, 0.105)
 
 ### `recency`
 
-- open top-3: [0, 8, 3] (p = 0.258, 0.202, 0.129)
-- close top-3: [0, 9, 7] (p = 0.348, 0.170, 0.107)
+- open top-3: [2, 9, 1] (p = 0.137, 0.132, 0.116)
+- close top-3: [8, 9, 5] (p = 0.144, 0.136, 0.122)
 
 ### `markov`
 
-- open top-3: [1, 6, 9] (p = 0.180, 0.127, 0.113)
-- close top-3: [1, 5, 8] (p = 0.137, 0.126, 0.126)
+- open top-3: [9, 1, 6] (p = 0.162, 0.132, 0.132)
+- close top-3: [2, 0, 7] (p = 0.179, 0.131, 0.131)
 
 ### `dayfreq`
 
-- open top-3: [5, 9, 8] (p = 0.120, 0.114, 0.104)
-- close top-3: [4, 2, 3] (p = 0.118, 0.110, 0.110)
+- open top-3: [6, 3, 4] (p = 0.136, 0.110, 0.108)
+- close top-3: [2, 4, 8] (p = 0.114, 0.114, 0.106)
 
 ### `family`
 
-- open top-3: [9, 3, 1] (p = 0.144, 0.134, 0.120)
-- close top-3: [8, 4, 5] (p = 0.134, 0.120, 0.110)
+- open top-3: [9, 3, 1] (p = 0.100, 0.100, 0.100)
+- close top-3: [0, 3, 5] (p = 0.100, 0.100, 0.100)
+
+### `longrun`
+
+- open top-3: [9, 5, 3] (p = 0.105, 0.102, 0.102)
+- close top-3: [1, 2, 4] (p = 0.106, 0.104, 0.103)
+
+### `repeat`
+
+- open top-3: [8, 0, 1] (p = 0.130, 0.097, 0.097)
+- close top-3: [0, 1, 2] (p = 0.100, 0.100, 0.100)
 
 ### Ensemble blend
 
 | ank | open p | close p |
 |---|---|---|
-| 0 | 0.1177 | 0.1288 |
-| 1 | 0.1199 | 0.1022 |
-| 2 | 0.0951 | 0.0823 |
-| 3 | 0.1137 | 0.0901 |
-| 4 | 0.0611 | 0.0910 |
-| 5 | 0.0955 | 0.1074 |
-| 6 | 0.0940 | 0.0982 |
-| 7 | 0.0884 | 0.0981 |
-| 8 | 0.0982 | 0.1070 |
-| 9 | 0.1163 | 0.0948 |
+| 0 | 0.0993 | 0.0986 |
+| 1 | 0.0968 | 0.1031 |
+| 2 | 0.0985 | 0.1018 |
+| 3 | 0.1002 | 0.0991 |
+| 4 | 0.0981 | 0.1013 |
+| 5 | 0.1003 | 0.0996 |
+| 6 | 0.1001 | 0.0992 |
+| 7 | 0.0988 | 0.0986 |
+| 8 | 0.1066 | 0.1004 |
+| 9 | 0.1014 | 0.0983 |
 
 (uniform would be 0.100 per digit; deviations beyond ~±0.02 are
 noise-level given sample sizes)
@@ -87,13 +97,14 @@ noise-level given sample sizes)
 
 | target | hits | trials | accuracy | fair baseline |
 |---|---|---|---|---|
-| open in top-3 | 1 | 1 | 100.0% | 30% |
-| close in top-3 | 0 | 1 | 0.0% | 30% |
-| jodi in top-9 | 0 | 1 | 0.0% | 9% |
-| jodi exact (top-1) | 0 | 1 | 0.0% | 1% |
+| open in top-3 | 1 | 2 | 50.0% | 30% |
+| close in top-3 | 0 | 2 | 0.0% | 30% |
+| jodi in top-9 | 0 | 2 | 0.0% | 9% |
+| jodi exact (top-1) | 0 | 2 | 0.0% | 1% |
 
 Recent confirmed predictions:
 
 | target date | open (pred→actual) | close (pred→actual) | jodi |
 |---|---|---|---|
 | 2026-10-26 | 0,3,6 → 6 (HIT) | 0,4,5 → 8 (miss) | 68 |
+| 2026-10-30 | 1,0,9 → 3 (miss) | 0,5,8 → 4 (miss) | 34 |
