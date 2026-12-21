@@ -131,6 +131,63 @@ ank prediction.
   weekday frequency. No model change from one window; confirm
   hot30-open, least-bet exclusion and 143 across eras first.
   Akshay prefers recent-window backtests over old-data tests.
+- Era check run 2026-12-19 evening (`pattern-math/era_check.py`,
+  `pattern-math/docs/era-check-2026-12-19.md`): six 302-draw
+  blocks, confirmation pooled over the five years before the
+  discovery window. Hot30-open does not confirm (35.8% last year,
+  30.3% prior five years) and 143 does not confirm (25.8% vs
+  20.6% prior pooled, baseline 20%) — both dropped as candidates.
+  Least-bet close partly confirms (31.9% prior pooled, z +1.57,
+  above baseline 4 of 5 prior years) but plain long-run frequency
+  close scored 31.6% over the same period, so the salient-digit
+  exclusion itself added only ~+0.3pp — most of the effect is the
+  frequency component already in the ensemble. Least-bet open
+  does not confirm (29.7%). No model change; a small close-side
+  popularity penalty stays a possible future tweak pending
+  prospective guessing-set archives or pooled other-bazar data.
+
+## Stakes (keep in mind — Akshay, 2026-12-21)
+
+Typical payout multipliers (rates vary by bookie/app): single ank
+9-9.5x (fair 10x, break-even ~10.5% hit rate), jodi 90-95x (fair
+100x), single panna 140-160x, double panna 280-320x, triple panna
+700-1,000x, half sangam 1,000-1,400x (Rs10 -> Rs10,000+), full
+sangam 10,000-15,000x (Rs10 -> Rs1,00,000+). Every rate sits below
+fair odds: the house edge is built in, so any model edge must first
+clear that margin (top-3 ank at fair randomness loses ~5% of stake
+in expectation).
+
+- Draw-mechanism research (2026-12-21, Akshay's request to consider
+  all factors): full report in
+  `pattern-math/docs/draw-mechanism-research.md`. No audited/witnessed
+  modern Kalyan draw or named declarer found. History: NY cotton
+  rates (external) -> Kalyanji Bhagat 1962 card picking (Q=11/K=12,
+  Jack discarded) -> Ratan Khatri 40-card pot (face cards removed,
+  A-10 x4 suits, 10->0, reporters/patrons drew) -> private
+  declaration; police allege computer/mobile fixing (2008),
+  prosecutors alleged least-bet declaration (SC 2022). Panna-type
+  mix in our data (~75.4/24.5/0.15 SP/DP/TP) fits no symmetric
+  sampling: independent digits predict 72/27/1, Khatri 40-card
+  without replacement 77.7/21.9/0.4; triple pannas are far rarer
+  than any card model predicts, implying specific TP avoidance
+  (operator liability / human picker / software), with mild DP
+  avoidance. Ranked tests: type model, close-given-open salient
+  jodi completion, pre-registered popularity proxies, digit/ank/
+  within-cell fingerprints, cross-bazar merge, regime breaks, data
+  audit. Tilt models only; no deterministic least-bet assumption.
+
+- 2026-12-21 result 347-46-600 (open 4, close 6): logged prediction
+  missed both sides and jodi grid. Salient-completion exclusion test
+  (exclude close digits that are repeat/cut/date/planet/143-salient,
+  pick top-3 frequent of rest): last 302 draws 32.5% vs 33.1% base,
+  prior 1,510 draws 30.3% vs 31.6% base — exclusion hurts, so no
+  close-logic change. Panna-type avoidance is symmetric across anks,
+  so it changes panna/sangam modelling, not ank picks.
+
+- Scoreboard after 2026-12-21 (4 logged predictions): open@3 2/4,
+  close@3 1/4, jodi-in-9 1/4. Tuesday 2026-12-22 prediction logged:
+  open 4,9,5; close 1,2,4; top jodis 41,42,44. Pipeline rerun and
+  reports/dashboard regenerated 2026-12-21 evening.
 
 ## Next steps when resuming
 
