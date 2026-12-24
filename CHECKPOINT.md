@@ -221,3 +221,69 @@ in expectation).
 4. Optional deeper work: human-factor hypotheses (other bazars,
    calendar effects, close conditional on open) tested on holdout;
    betting-book data would be needed for a true operator model.
+
+- Daily grind 2026-12-23 (morning, before the draw): consensus-day
+  test — the pre-declared indicator from the least-bet research
+  (date digit-sum = weekday planet number; today Wed 23rd: 2+3=5=
+  Mercury). On 438 such days in 4,284 draws, the consensus digit
+  landed open 7.8% (9.9% expected from base rates) and close only
+  5.7% (9.6% expected, z ~ -3.0), suppressed in every era
+  (close 5.4-6.3%) and for every digit. Walk-forward top-3 on
+  consensus days improves only ~+0.7pp by excluding it (open
+  29.8->30.5%, close 35.0->35.7%, n=406) since it is rarely in the
+  top-3 anyway. Script: pattern-math/consensus_day_test.py. No
+  model/prediction change: today's logged open 9,5,3 / close 1,2,4
+  stands (close already excludes 5; open 5 is the flagged risk).
+  Candidate small consensus-day penalty pending prospective data;
+  tonight's grind should pick a different test.
+
+- 2026-12-23 result 160-73-689 (open 7, close 3), cross-checked on
+  kalyanmatka.help and Mama567 panel charts (close watch had already
+  confirmed it on Kurnool Bazar and kalyanmatka.help; pipeline fetch
+  from dpbossx added the same draw). Logged prediction (open 9,5,3 /
+  close 1,2,4) missed both sides and jodi 73 was outside the 9-grid —
+  a clean miss, in line with the ~30% per-side / 9% grid fair
+  baselines. Note the consensus digit 5 did not land on either side,
+  consistent with the morning test but one day proves nothing.
+  Scoreboard after 2026-12-23 (6 logged predictions): open@3 3/6,
+  close@3 2/6, jodi-in-9 2/6, exact 0/6. Model unchanged; Thursday
+  2026-12-24 prediction logged by pipeline rerun 2026-12-23 evening:
+  open 7,9,5; close 1,2,4; top jodis 71,72,74 (7 leads open via the
+  repeat boost after Wednesday's open 7; 9,5 are the stable core and
+  the close core 1,2,4 is unchanged). Reports/dashboard regenerated,
+  tests pass (5/5).
+- Daily grind 2026-12-23 (evening): double-jodi (red jodi 00-99)
+  suppression test, pre-declared in the least-bet research queue.
+  Clean null: doubles landed 420/4,146 = 10.13% vs 9.98% expected
+  under open/close independence (z=+0.33), negative controls matched
+  (open vs next close 10.11%), every era block 9.8-10.7%, last 302
+  draws 9.93%. No penalty on doubles in the jodi grid; if popularity
+  avoidance is real it is specific to the consensus digit, not
+  salient jodis generally. Script: pattern-math/double_jodi_test.py.
+
+- 2026-12-24 result 790-60-479 (open 6, close 0), cross-checked on
+  sattamatkaapp.online and kalyanmatka.help panel charts (close watch
+  had already confirmed it on Mama567 and satta4umatka.live; pipeline
+  fetch from dpbossx added the same draw). Logged prediction (open
+  7,9,5 / close 1,2,4) missed both sides and jodi 60 was outside the
+  9-grid — second clean miss in a row, in line with the ~30% per-side
+  / 9% grid fair baselines. Scoreboard after 2026-12-24 (7 logged
+  predictions): open@3 3/7, close@3 2/7, jodi-in-9 2/7, exact 0/7.
+  Model unchanged; Friday 2026-12-25 prediction logged by pipeline
+  rerun 2026-12-24 evening: open 6,9,5; close 1,2,4; top jodis 61,
+  62, 64 (6 leads open via the repeat boost after Thursday's open 6).
+  Christmas Day is a draw day: Kalyan ran on 25 Dec every year in the
+  dataset including 2025, and the 25 Dec 2026 market timetable lists
+  Kalyan as usual. Reports/dashboard regenerated, tests pass (5/5).
+- Daily grind 2026-12-24 (evening): constant lucky vs unlucky ank
+  test (P6/P7, ranked #5 in the least-bet research queue): lucky
+  {7,9,1} vs predicted-unpopular {0,4,8}. Clean null at set level on
+  4,147 draws — lucky 29.64% open / 30.19% close, unpopular 29.56% /
+  29.97%, all |z| < 0.61 vs 30%, no consistent era pattern; members
+  cancel (open 1 rarest at 8.99%, open 9 commonest at 10.85%, close 1
+  commonest close ank at 11.21%). Recent open data runs against the
+  hypothesis (lucky 36.09% in the last 302). Walk-forward, banning
+  lucky digits from a frequency top-3 hurts both sides (open
+  29.91% -> 29.28%, close 31.53% -> 30.55%), so no lucky penalty and
+  the model's open 9 / close 1 picks stand. Script:
+  pattern-math/lucky_unlucky_test.py.

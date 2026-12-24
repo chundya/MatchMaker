@@ -10,3 +10,5 @@
 - **2026-12-19 12:50** — run on 4143 draws (2012-12-31 → 2026-12-19). chi2(jodi) p=0.899; backtest hot-5 hit-rate 5.1% vs baseline 5.0%.
 - **2026-12-21 18:37** — run on 4144 draws (2012-12-31 → 2026-12-21). chi2(jodi) p=0.902; backtest hot-5 hit-rate 5.1% vs baseline 5.0%.
 - **2026-12-22 15:22** — run on 4145 draws (2012-12-31 → 2026-12-22). chi2(jodi) p=0.899; backtest hot-5 hit-rate 5.1% vs baseline 5.0%.
+- **2026-12-23 15:59** — run on 4146 draws (2012-12-31 → 2026-12-23). chi2(jodi) p=0.897; backtest hot-5 hit-rate 5.1% vs baseline 5.0%.
+- **2026-12-24 15:59** — run on 4147 draws (2012-12-31 → 2026-12-24). chi2(jodi) p=0.899; backtest hot-5 hit-rate 5.1% vs baseline 5.0%.
