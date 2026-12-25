@@ -1,0 +1,33 @@
+source_url: https://www.dp-bosss.net/
+capture_timestamp_ist: 2026-12-25 14:50 IST (page crawled 2026-12-25 09:20 UTC, less than a minute before fetch)
+capture_stage: pre-open (before Kalyan open declaration)
+fetch_method: browser text fetch of the public homepage; relevant published sections transcribed verbatim below
+
+--- verbatim published sections ---
+Today Lucky Number
+GOLDEN ANK
+- - - -
+FINAL ANK
+(no digits shown in fetched text; live-result area showed MILAN DAY Loading... / RAJDHANI DAY Loading...)
+
+KALYAN
+OPEN: 03:45 PM | CLOSE: 05:45 PM
+
+FREE GUESSING (OPEN-CLOSE)
+DATE: 25/12/2026
+KALYAN
+OPEN 2-6-8-0
+JODI 26-62-80-08
+PANNA 246-358-260-280
+
+WEEKLY PATTI PANEL
+OPEN TO CLOSE ANK
+21/12/2026 TO, 26/12/2026, MON, 6,2,5,1, TUE, 2,6,3,2, WED, 6,1,6,3, THU, 6,8,0,7, FRI, 0,0,1,4, SAT, 9,4,7,9
+
+--- parsed (Kalyan, 2026-12-25) ---
+golden_ank_4set: (blank "- - - -" at capture time)
+final_ank_kalyan: (not shown in fetched text at capture time)
+otc_daily_kalyan_open_4set: 2-6-8-0
+otc_daily_kalyan_jodi: 26-62-80-08
+otc_daily_kalyan_panna: 246-358-260-280
+weekly_otc_ank_friday: 0,0,1,4

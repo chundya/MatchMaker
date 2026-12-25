@@ -202,6 +202,25 @@ in expectation).
   regenerated. No paper-trading, shadow/consensus or after-open
   tracking added (Akshay declined those 2026-12-21).
 
+- 2026-12-24 late: Akshay asked to push top-3 hit rate from ~30% toward
+  50%. Ran deep ML search (pattern-math/ml_search.py): candidate-digit
+  features (frequencies, gaps, lags, calendar salience, consensus flag),
+  logistic regression / random forest / gradient boosting, walk-forward
+  era blocks. Best: open logreg 32.3% top-3, close ~30.6-31.8%; log-loss
+  no better than ensemble (2.3021). No ML model finds structure beyond
+  the ensemble in chart history alone. 50% top-3 would need the three
+  picks to average ~16.7% each vs ~10-11% observed maximum digit rates;
+  only new information (cross-bazar data, prospective guessing/loading
+  archive) could plausibly move the needle, and even then not to 50%.
+
+- 2026-12-24 late: Akshay chose avenue 2 (prospective guessing/loading
+  archive, now scheduled Mon-Sat pre-open) and avenue 3 (panna-level,
+  his priority), skipping cross-bazar. Panna backtest done same night:
+  docs/panna-backtest-2026-12-24.md. TP avoidance strengthening (0 TP in
+  last 604 pannas; 222/555/999 never seen); open digit taste gradient
+  toward high digits; panna model beats independent-digit log-loss in
+  every block/side but implied ank top-3 only 28-31%.
+
 ## Next steps when resuming
 
 1. Done 2026-12-19 evening: result 180-99-450 verified against both
@@ -287,3 +306,47 @@ in expectation).
   29.91% -> 29.28%, close 31.53% -> 30.55%), so no lucky penalty and
   the model's open 9 / close 1 picks stand. Script:
   pattern-math/lucky_unlucky_test.py.
+- 2026-12-25 result 367-62-237 (open 6, close 2), cross-checked live
+  on two sources each side (open DPBOSS + Satta Matka Result ~16:03
+  IST; close kalyanmatka.help + sattamatkaapp.online ~18:01 IST, both
+  sides landed late). Logged prediction (open 6,9,5 / close 1,2,4)
+  hit both sides: open 6 at #1 with 367 exactly the panna model's top
+  panna inside ank 6; close 2 at #2, jodi 62 in the grid and #2 of top
+  jodis 61,62,64; close panna 237 was NOT in ank 2's top-3 pannas.
+  Scoreboard after 2026-12-25 (8 logged): open@3 4/8, close@3 3/8,
+  jodi-in-9 3/8, exact 0/8. Both sides hitting is ~9% by chance: a
+  good day, not proof. Guessing/loading archive day one captured
+  pre-open (two guessing sources + provisional/final loading,
+  timestamped and hashed; dpbossx.net unreachable, recorded as such),
+  committed locally as 5304864.
+- 2026-12-25 evening: Akshay asked parallel vs dependent tracing for
+  panna/ank/jodi (panna determines ank, not vice versa). Decision:
+  dependent, one joint model — panna probabilities (type prior x digit
+  taste) tilted so each ank's total equals the ensemble ank
+  probability; pannas/anks/jodis all derived from that single
+  distribution. Full walk-forward test run same evening
+  (pattern-math/joint_model_test.py, docs/joint-panna-ank-model-
+  2026-12-25.md): last 1,208 draws, top-10 panna 8.2% open / 6.5%
+  close vs 4.5% uniform (the sampled 11-16% quoted earlier that
+  evening was optimistic — corrected in the doc), panna log-loss
+  joint <= panna-only in 5 of 6 block-sides, and ank@3 preserved at
+  ensemble level (32.0/31.8%) where panna-implied anks alone drop to
+  31.1/28.4%. Ank picks unchanged by construction.
+- Daily grind 2026-12-25 (evening): Friday formally verified —
+  pipeline fetch added 367-62-237 (dataset 4,134 valid draws),
+  cross-checked on sattamatkaapp.online, kalyanmatka.help and Mama567
+  panel charts; log confirmed open/close/jodi-grid hits, scoreboard
+  open@3 4/8, close@3 3/8, jodi-in-9 3/8, exact 0/8. Saturday
+  2026-12-26 (normal draw day) logged in panna-first format, model
+  unchanged, numbers repeat Friday's (open 6 repeat boost renewed +
+  stable 9,5 core; close core 1,2,4): open ank 6 pannas 367/790/169,
+  ank 9 568/469/379, ank 5 690/267/456 -> anks 6,9,5; close ank 1
+  146/678/579, ank 2 156/679/147, ank 4 167/158/149 -> anks 1,2,4;
+  top jodis 61,62,64. Exploration: digit-pair correlations (module #2
+  of Akshay's approved queue; pattern-math/digit_pair_test.py,
+  docs/digit-pair-test-2026-12-25.md). Split-half pair stability
+  r~0.58 both sides is mostly double pairs (DP/TP avoidance already in
+  the type prior); distinct pairs only r~0.20-0.23. Pair-augmented
+  panna log-loss improves close in all 3 blocks (<=0.002) but worsens
+  open in 2 of 3; top-10 inconsistent. No model change. Next module
+  in queue: panna transitions. Tests pass (5/5).

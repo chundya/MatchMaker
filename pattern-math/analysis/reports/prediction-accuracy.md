@@ -4,7 +4,7 @@
 
 | metric | hits | trials | accuracy | fair baseline |
 |---|---|---|---|---|
-| open in top-3 | 3 | 7 | 42.9% | 30% |
-| close in top-3 | 2 | 7 | 28.6% | 30% |
-| jodi in top-9 | 2 | 7 | 28.6% | 9% |
-| jodi exact (top-1) | 0 | 7 | 0.0% | 1% |
+| open in top-3 | 4 | 8 | 50.0% | 30% |
+| close in top-3 | 3 | 8 | 37.5% | 30% |
+| jodi in top-9 | 3 | 8 | 37.5% | 9% |
+| jodi exact (top-1) | 0 | 8 | 0.0% | 1% |
