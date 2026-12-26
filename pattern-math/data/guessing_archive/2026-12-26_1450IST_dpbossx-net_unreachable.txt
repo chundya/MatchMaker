@@ -1,0 +1,5 @@
+source_url: https://dpbossx.net/
+capture_timestamp_ist: 2026-12-26 14:50 IST
+capture_stage: pre-open attempt
+result: unreachable via browser text fetch — "Domain dpbossx.net is blocked by policy" (source_fetch failure, no HTTP status). Recorded as unreachable for today; no substitute source used for this slot.
+parsed: none

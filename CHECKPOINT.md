@@ -350,3 +350,34 @@ in expectation).
   panna log-loss improves close in all 3 blocks (<=0.002) but worsens
   open in 2 of 3; top-10 inconsistent. No model change. Next module
   in queue: panna transitions. Tests pass (5/5).
+- 2026-12-26 result 280-04-347 (open 0, close 4), cross-checked on
+  sattamatkaapp.online, kalyanmatka.help and Mama567 panel charts;
+  pipeline fetch added the same draw (dataset 4,135 valid draws).
+  Consensus day (2+6=8 = Saturday/Saturn); flagged digit 8 landed on
+  neither side. Logged prediction (open 6,9,5 / close 1,2,4) missed
+  open, hit close 4 at #3 (panna 347 not in ank-4 top pannas), jodi
+  04 outside the 9-grid. Scoreboard after 2026-12-26 (9 confirmed):
+  open@3 4/9, close@3 4/9, jodi-in-9 3/9, exact 0/9. Earlier that
+  day Akshay asked for channel logic, not outcomes ("keep digging");
+  seven formalised channel theories all sat at coverage baseline
+  (docs/channel-logic-2026-12-26.md). Guessing/loading archive day
+  two captured pre-open (dpbossx.net unreachable, recorded).
+- Daily grind 2026-12-26 (evening): panna transitions module
+  (pattern-math/panna_transition_test.py,
+  docs/panna-transition-test-2026-12-26.md). Predeclared overlap /
+  type / combined lag-1 same-side tilts on top of the joint model,
+  walk-forward last 1,208 draws. Overlap worsens open log-loss in
+  all three blocks; DP-after-DP type clustering is real in older
+  blocks (prior604 DP rate 34.4% open / 29.1% close after a DP) but
+  vanished/reversed in the last 302 (23.9% / 15.6%), and the type
+  tilt hurts the recent block on both sides. Lag-6 negative control
+  matches lag-1 on open. No model change. Next queue: close-given-
+  open at panna level, archive scoring, regime detection.
+- Monday 2026-12-28 (normal draw day) logged panna-first, model
+  unchanged: open ank 0 pannas 569/578/479, ank 9 568/469/379,
+  ank 5 690/267/456 -> anks 0,9,5 (0 leads via repeat boost after
+  Saturday's open 0, stable 9,5 core); close ank 1 146/678/579,
+  ank 2 156/679/147, ank 4 167/158/149 -> anks 1,2,4; top jodis
+  01,02,04. Only #1 open ank and top jodi sit (barely) above
+  break-even at 9.5x/95x. Reports/dashboard regenerated, tests
+  pass (5/5).

@@ -1,0 +1,29 @@
+source_url: https://sattamatkafixx.com/kalyan-loading
+capture_timestamp_ist: 2026-12-26 15:31 IST (page crawled 2026-12-26 10:01 UTC, less than a minute before fetch)
+capture_stage: final pre-open capture per archive protocol (~15:31-15:33 IST, before earliest usual open declaration); note the site itself still marked the list LIVE / "Still changing — final at 03:37 PM" at capture time, so this is the last protocol capture before the open, not the site's own 15:37 freeze
+fetch_method: browser text fetch of the public page; relevant published sections transcribed verbatim below
+
+--- verbatim published sections ---
+Kalyan Loading 03:40 PM – 05:40 PM
+Open Loading LIVE
+1. 2 100%
+2. 7 85%
+3. 1 73%
+4. 3 65%
+5. 0 62%
+6. 8 61%
+7. 4 60%
+8. 6 58%
+9. 5 57%
+10. 9 53%
+Still changing — final at 03:37 PM.
+
+Close Loading Waiting
+Loading will show here. Final at 05:37 PM.
+
+--- parsed (Kalyan open loading, final protocol capture, 2026-12-26) ---
+ranked_ank_percent: 2:100, 7:85, 1:73, 3:65, 0:62, 8:61, 4:60, 6:58, 5:57, 9:53
+top1: 2
+top3: 2,7,1
+bottom1: 9
+close_loading: not yet shown (waiting)
