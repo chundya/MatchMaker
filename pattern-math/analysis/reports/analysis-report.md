@@ -1,6 +1,6 @@
 # Kalyan Panel Chart — Pattern & Math Analysis
 
-*Generated: 2026-12-26 15:59 · Draws analyzed: 4149 · Range: 2012-12-31 → 2026-12-26*
+*Generated: 2026-12-28 16:03 · Draws analyzed: 4150 · Range: 2012-12-31 → 2026-12-28*
 
 > **Honesty note:** each draw is an independent random event. The stats
 > below describe the historical record; they cannot predict future draws.
@@ -11,9 +11,9 @@
 
 | metric | value |
 |---|---|
-| draws analyzed | 4149 |
-| date range | 2012-12-31 to 2026-12-26 |
-| even / odd jodis | 2091 / 2058 (50.4% even) |
+| draws analyzed | 4150 |
+| date range | 2012-12-31 to 2026-12-28 |
+| even / odd jodis | 2092 / 2058 (50.4% even) |
 | mean digit-sum | 8.99 |
 
 ## 2. Randomness tests (chi-square)
@@ -25,8 +25,8 @@ history is statistically consistent with a fair random draw.
 
 | test | chi2 | df | p-value | verdict |
 |---|---|---|---|---|
-| first digit (0-9) | 10.53 | 9 | 0.309 | uniform-consistent |
-| jodi (00-99) | 82.36 | 99 | 0.887 | uniform-consistent |
+| first digit (0-9) | 10.61 | 9 | 0.303 | uniform-consistent |
+| jodi (00-99) | 82.24 | 99 | 0.888 | uniform-consistent |
 
 ## 3. Frequencies
 
@@ -67,22 +67,22 @@ appearances, versus how many draws since the last one.
 
 | jodi | appearances | mean gap | max gap | draws since last |
 |---|---|---|---|---|
-| 31 | 56 | 74.55 | 307 | 17 |
-| 51 | 54 | 74.66 | 278 | 191 |
-| 58 | 51 | 80.96 | 339 | 51 |
-| 62 | 51 | 80.90 | 561 | 1 |
-| 6 | 51 | 77.94 | 412 | 143 |
+| 31 | 56 | 74.55 | 307 | 18 |
+| 51 | 54 | 74.66 | 278 | 192 |
+| 58 | 51 | 80.96 | 339 | 52 |
+| 62 | 51 | 80.90 | 561 | 2 |
+| 6 | 51 | 77.94 | 412 | 144 |
 
 ## 5. Streaks
 
-Runs of consecutive draws with jodi >= 50: 1025 runs, mean length 2.07, longest 10.
+Runs of consecutive draws with jodi >= 50: 1026 runs, mean length 2.07, longest 10.
 
 ## 6. Band transitions (Markov, first order)
 
 | from \ to | M | L | H |
 |---|---|---|---|
 | M | 34.9% | 31.5% | 33.6% |
-| L | 32.1% | 33.5% | 34.4% |
+| L | 32.2% | 33.5% | 34.4% |
 | H | 33.5% | 31.5% | 35.0% |
 
 Under independence every row would be ~33/33/33. Larger deviations are
@@ -96,8 +96,8 @@ past and is scored on the *next* draw. The baseline hit-rate is
 
 | rule | trials | hits | hit rate | baseline | edge |
 |---|---|---|---|---|---|
-| hot numbers (top 5) | 4049 | 208 | 5.1% | 5.0% | 0.1% |
-| same band as last | 4049 | 1398 | 34.5% | 33.3% | 1.2% |
+| hot numbers (top 5) | 4050 | 208 | 5.1% | 5.0% | 0.1% |
+| same band as last | 4050 | 1398 | 34.5% | 33.3% | 1.2% |
 
 An 'edge' reliably above zero across many trials would be evidence of a
 real pattern. On fair random data the edge fluctuates around zero.

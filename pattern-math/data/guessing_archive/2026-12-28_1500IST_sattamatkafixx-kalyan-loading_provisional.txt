@@ -1,0 +1,41 @@
+source_url: https://sattamatkafixx.com/kalyan-loading
+capture_timestamp_ist: 2026-12-28 15:00 IST (page crawled 2026-12-28 09:30 UTC, less than a minute before fetch)
+capture_stage: provisional pre-open loading (site states each list is final 3 minutes before declaration; open final at 03:37 PM IST per site)
+fetch_method: browser text fetch of the public page; relevant published sections transcribed verbatim below
+
+--- verbatim published sections ---
+Kalyan loading ank today — the live Kalyan matka loading in percent, open and close. The most loaded ank is 100%; the others are shown against it. Each list is final 3 minutes before the Kalyan time and does not change after that. This is loading only — not a fix number.
+
+Kalyan Loading 03:40 PM – 05:40 PM
+Open Loading LIVE
+1. 2 100%
+2. 0 83%
+3. 9 78%
+4. 5 76%
+5. 4 74%
+6. 8 59%
+7. 6 52%
+8. 7 44%
+9. 1 42%
+10. 3 38%
+Still changing — final at 03:37 PM.
+
+Close Loading LIVE
+1. 9 100%
+2. 0 30%
+3. 5 30%
+4. 2 10%
+5. 3 10%
+6. 1 0%
+7. 4 0%
+8. 6 0%
+9. 7 0%
+10. 8 0%
+Still changing — final at 05:37 PM.
+
+--- parsed (Kalyan open loading, provisional, 2026-12-28) ---
+ranked_ank_percent: 2:100, 0:83, 9:78, 5:76, 4:74, 8:59, 6:52, 7:44, 1:42, 3:38
+top1: 2
+top3: 2,0,9
+bottom1: 3
+close_loading_provisional_ranked: 9:100, 0:30, 5:30, 2:10, 3:10, 1:0, 4:0, 6:0, 7:0, 8:0

@@ -1,47 +1,5 @@
 [
  {
-  "week_start": "02/11/2026",
-  "week_end": "07/11/2026",
-  "draws": [
-   {
-    "day": "Mon",
-    "open": "789",
-    "jodi": "46",
-    "close": "150"
-   },
-   {
-    "day": "Tue",
-    "open": "678",
-    "jodi": "17",
-    "close": "124"
-   },
-   {
-    "day": "Wed",
-    "open": "278",
-    "jodi": "74",
-    "close": "789"
-   },
-   {
-    "day": "Thu",
-    "open": "390",
-    "jodi": "24",
-    "close": "257"
-   },
-   {
-    "day": "Fri",
-    "open": null,
-    "jodi": null,
-    "close": null
-   },
-   {
-    "day": "Sat",
-    "open": null,
-    "jodi": null,
-    "close": null
-   }
-  ]
- },
- {
   "week_start": "09/11/2026",
   "week_end": "14/11/2026",
   "draws": [
@@ -332,6 +290,48 @@
     "open": "280",
     "jodi": "04",
     "close": "347"
+   }
+  ]
+ },
+ {
+  "week_start": "28/12/2026",
+  "week_end": "02/01/2027",
+  "draws": [
+   {
+    "day": "Mon",
+    "open": "780",
+    "jodi": "56",
+    "close": "268"
+   },
+   {
+    "day": "Tue",
+    "open": "",
+    "jodi": "",
+    "close": ""
+   },
+   {
+    "day": "Wed",
+    "open": "",
+    "jodi": "",
+    "close": ""
+   },
+   {
+    "day": "Thu",
+    "open": "",
+    "jodi": "",
+    "close": ""
+   },
+   {
+    "day": "Fri",
+    "open": "",
+    "jodi": "",
+    "close": ""
+   },
+   {
+    "day": "Sat",
+    "open": "",
+    "jodi": "",
+    "close": ""
    }
   ]
  }

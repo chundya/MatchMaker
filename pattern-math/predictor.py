@@ -213,8 +213,21 @@ WEIGHTS = {"freq": 0.0, "recency": 0.0, "markov": 0.0,
            "dayfreq": 0.0, "family": 1.0, "longrun": 2.0, "repeat": 1.0}
 
 
+LAG2_OPEN_TILT = 1.15
+
+
 def ensemble(history, weights=None):
-    """Blend all methods into one distribution per side."""
+    """Blend all methods into one distribution per side.
+
+    Post-blend lag-2 open tilt (adopted 2026-12-28, see
+    docs/ank-memory-window-test-2026-12-28.md): the open ank repeats
+    the ank from two draws ago 11.7% of the time vs 10.0% expected
+    (hazard gap 2 = 11.8%, gap >= 3 ~9.7%), and multiplying that ank
+    by 1.15 improved walk-forward open ank@3 in every era block
+    tested 2014-2026. Applied only when it differs from yesterday's
+    open ank, which the repeat method already boosts. The close
+    shows no such memory, so it is not tilted.
+    """
     weights = weights or WEIGHTS
     acc = {"open": [0.0] * 10, "close": [0.0] * 10}
     wsum = 0.0
@@ -230,6 +243,11 @@ def ensemble(history, weights=None):
     for side in ("open", "close"):
         s = sum(acc[side])
         acc[side] = [p / s for p in acc[side]]
+    h = anks(history[-4:])
+    if len(h) >= 2 and h[-2][1] != h[-1][1]:
+        acc["open"][h[-2][1]] *= LAG2_OPEN_TILT
+        s = sum(acc["open"])
+        acc["open"] = [p / s for p in acc["open"]]
     return {"open": dict(enumerate(acc["open"])),
             "close": dict(enumerate(acc["close"]))}
 

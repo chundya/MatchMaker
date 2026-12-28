@@ -80,6 +80,22 @@ class TestPredictor(unittest.TestCase):
         self.assertNotEqual(P.method_family(hist)["open"],
                             P.method_freq(hist)["open"])
 
+    def test_lag2_open_tilt(self):
+        # last two open anks: 0 (two draws ago, panna 280) then 5 (780);
+        # the tilt must lift ank 0 above its untilted ensemble share
+        hist = self.history(300)
+        hist[-2] = row("2026-12-26", "Sat", "280", "04", "347")
+        hist[-1] = row("2026-12-28", "Mon", "780", "56", "268")
+        tilted = P.ensemble(hist)["open"]
+        old = P.LAG2_OPEN_TILT
+        try:
+            P.LAG2_OPEN_TILT = 1.0
+            untilted = P.ensemble(hist)["open"]
+        finally:
+            P.LAG2_OPEN_TILT = old
+        self.assertGreater(tilted[0], untilted[0])
+        self.assertAlmostEqual(sum(tilted.values()), 1.0, places=9)
+
     def test_distributions_sum_to_one(self):
         hist = self.history()
         for name, fn in P.METHODS.items():

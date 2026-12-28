@@ -381,3 +381,65 @@ in expectation).
   01,02,04. Only #1 open ank and top jodi sit (barely) above
   break-even at 9.5x/95x. Reports/dashboard regenerated, tests
   pass (5/5).
+- Sunday 2026-12-27 (no draw): close-given-open module run early so
+  the answer is in hand before Monday (pattern-math/
+  close_given_open_test.py, docs/close-given-open-test-2026-12-27.md).
+  Predeclared overlap / type / combined / ank-relation tilts on the
+  joint close model, walk-forward last 1,208 draws. Close panna
+  avoids open digits: exact same panna 0.29% vs 0.54% expected,
+  overlap k>=2 ratio 0.85 vs expected, below expectation in every
+  era and within SP-SP pairs; next-day control goes the other way.
+  Overlap tilt improves close log-loss in all three blocks (first
+  conditional to do so) but top-10 falls in last302 and ank@3 falls
+  in two of three blocks, so no model change. Type DP-clustering
+  reversed in last302 again (same era flip as transitions);
+  ank-relation clean null (same 10.18%, cut 9.96%). Monday's logged
+  close 1,2,4 stands whatever the open: only 7/220 possible open
+  pannas would swap 4->8 under the tilt, evidence too weak to act.
+  Next queue: archive scoring, regime detection.
+- Monday 2026-12-28 morning (before draw): regime detection module
+  run next (archive scoring needs more captured days;
+  pattern-math/regime_detection_test.py,
+  docs/regime-detection-test-2026-12-28.md). Change-point scan with
+  permutation null over 11 predeclared series: three related breaks
+  cluster around 2019-09..2020-07 labels — exact same panna
+  open==close stopped (12 in first 1,977 draws, zero in last 2,158,
+  p=0.005; lagged-repeat controls kept occurring 11-15 times),
+  close DP rate fell 26.7% -> 21.2% (p=0.015), close DP given open
+  DP fell 36.3% -> 24.1% (p=0.005), explaining the DP-clustering era
+  flip as the old close regime, not a stable conditional. Stable
+  with no break: consensus-digit close suppression (last-100 6.0%
+  vs 5.8% prior), overlap>=2, open repeat, close ank 1, open DP.
+  Open ank 1 rising recently (11.6% last302) is a watch item only
+  (p=0.16). Windowed/post-split panna refits do not beat all-history
+  consistently, so no model change; Monday logged open 0,9,5 /
+  close 1,2,4 stands, with the exact open panna effectively excluded
+  from close panna ranking after declaration. Next queue: archive
+  scoring once enough days captured.
+- 2026-12-28 result 780-56-268 (open 5, close 6), cross-checked on
+  sattamatkaapp.online, kalyanmatka.help and Mama567 panel charts;
+  pipeline fetch added the same draw (dataset 4,136 valid draws).
+  Logged prediction (open 0,9,5 / close 1,2,4) hit open 5 at #3
+  (panna 780 not in ank-5 top pannas), missed close, jodi 56 outside
+  the 9-grid. Scoreboard after 2026-12-28 (10 confirmed): open@3
+  5/10, close@3 4/10, jodi-in-9 3/10, exact 0/10. Archive day three
+  captured pre-open (586a5a7).
+- Daily grind 2026-12-28 (evening): ank memory-window module
+  (pattern-math/ank_memory_window_test.py,
+  docs/ank-memory-window-test-2026-12-28.md). Open ank repeats at
+  lag 2 as well as lag 1 (11.73% vs 10.03% expected all history;
+  hazard gap 1 11.5%, gap 2 11.8%, gap >=3 ~9.7%; close has no
+  memory; lag-6 control flat). Walk-forward tilt x1.15 on the lag-2
+  open ank improved open ank@3 in all five era blocks 2014-2026
+  (last 1,208: 31.95% -> 34.60%), close control did not improve.
+  First candidate to pass every era block, so ADOPTED into
+  predictor.ensemble (LAG2_OPEN_TILT=1.15, regression test added,
+  6/6 tests pass), with the caveat that the effect was discovered
+  same-day and prospective days are the real test. Tuesday
+  2026-12-29 (normal draw day) re-logged pre-draw with the tilt:
+  open ank 0 pannas 569/578/479, ank 5 690/267/780, ank 9
+  568/469/379 -> anks 0,5,9 (0 leads at 11.25% via lag-2 tilt from
+  Saturday's open 0, above ~10.5% break-even at 9.5x; pre-tilt log
+  was 5,9,6, amended transparently); close ank 1 146/678/579,
+  ank 2 156/679/147, ank 4 167/158/356 -> anks 1,2,4; top jodis
+  01,02,04. Next queue: archive scoring once enough days captured.
