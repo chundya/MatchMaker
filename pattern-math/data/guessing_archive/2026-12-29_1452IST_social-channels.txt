@@ -1,0 +1,13 @@
+capture_timestamp_ist: 2026-12-29 14:52 IST
+capture_stage: pre-open (before Kalyan open declaration)
+fetch_method: public web search for each named channel + today's date; no login, no private groups
+
+--- channels checked ---
+OFFICIAL MATKA KING (YouTube): no video for 2026-12-29 from this channel with exact Kalyan digits and a verifiable pre-open publish timestamp found in search results at capture time (search surfaced other channels' dated Kalyan videos and a stale channel-stats page, none attributable to this channel today). Recorded as no capturable post today; nothing captured as a prediction.
+Dp Boss Matka @dpbossmatka5410 (YouTube): search-indexed channel stats (youstatz.com/channel/dpbossmatka5410, last updated 2026-12-28) show the most recent tracked video published 2026-12-15, 31 total uploads, no new uploads in the last 7 days. No post for today found. Recorded as not posted today (per available index).
+SattaMatkaAI: no post for 2026-12-29 with exact Kalyan digits found in search results at capture time. Recorded as no capturable post today.
+Instagram guessing accounts (digit_matka_official, mb_143.143, winningtipszone): no public post for 2026-12-29 with exact Kalyan digits and verifiable pre-open timestamp found in search results at capture time. Recorded as no capturable post today; no login used.
+
+--- parsed ---
+social_channel_digits: none captured today (no verifiable pre-open post with exact digits from the named channels)
+scoring_note: coverage baselines pre-registered — single ank 10%, 4-set 40% per session, 8-jodi set 8%; nothing to score for today from these channels

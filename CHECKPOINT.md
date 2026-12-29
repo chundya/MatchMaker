@@ -443,3 +443,73 @@ in expectation).
   was 5,9,6, amended transparently); close ank 1 146/678/579,
   ank 2 156/679/147, ank 4 167/158/356 -> anks 1,2,4; top jodis
   01,02,04. Next queue: archive scoring once enough days captured.
+- Tuesday 2026-12-29 morning (before draw): lag-2 calendar stress
+  test (docs/lag2-calendar-stress-test-2026-12-29.md). Open memory
+  looks calendar-based in older data: lag-2 repeat Wed-Sat (2 cal
+  days) 12.45% vs Mon+Tue (3 cal, spans Sunday) 10.29%; lag-1 Mon
+  10.41% vs Tue-Sat 11.76%. But last 1,208 draws the lag-2 split
+  vanishes (11.69% vs 11.63%), so no model change on a post-hoc
+  split. Tuesday logged open 0,5,9 stands; 0 (lag-2 across weekend,
+  Tue-only history 11.05%) and 5 (lag-1, 11.76%) are closer than
+  the order suggests. Committed locally; push rides with tonight's
+  grind.
+- Tuesday 2026-12-29 afternoon: Akshay unhappy with one-module-a-day
+  pace, approved deeper parallel programme. Six workstreams run in
+  parallel, each script+doc in pattern-math/docs/*-2026-12-29.md:
+  (1) sequence/memory: open memory window exactly 2 draws (gap3+
+  ~9.6%), Markov 1-3 worse than uniform every block, due-boost
+  harmful; NEW candidate: close ank last seen exactly 4 or 8 draws
+  ago returns 11.68/11.67%, tilt x1.10 improves close log-loss and
+  @3 (+1.90pp) in all blocks, permutation max-pair p=0.002 — but
+  scan-discovered, no mechanism, adversarial review flags close
+  lag-8 era concentration; DECISION: shadow-score prospectively,
+  do not adopt yet. (2) generation model: taste-weighted digits +
+  explicit type rejection (~90% TP rejected) fits best all cells;
+  40-card pot and picker repeat-aversion rejected; post-2020 close
+  overlap rule (share-2 x0.82, identical banned); validates panna
+  model form, no ank edge. (3) calendar: consensus close suppression
+  confirmed 6.1% vs 9.9% expected, broader date-digit close
+  suppression; weekday/month/festival/liquidity null; consensus
+  penalty hurts close@3 (suppression sits in model-rejected subset),
+  shadow only. Date-label repair documented (42 rows). (4)
+  adversarial: lag-2 survives (z+3.65, split-half both ways,
+  permutation p=0.001) KEEP x1.15, but +2.65pp headline is
+  winner's-cursed; realistic prospective open@3 ~32.5-33.5%; only
+  open #1/#2 (memory anks) clear 10.53% break-even with CI above;
+  close is weak half (log-loss ~uniform). (5) panna deepening:
+  within-cell uniformity mostly null; TP/full-sangam never clear
+  break-even, half sangam only at top 1400x rate; adopt soft exact
+  open-panna exclusion x0.1 in post-open close ranking only.
+  (6) archive: 4 days, 22 captures, hashes verify 22/22, all scores
+  CI-include baseline (n tiny); gaps: no final pre-close loading
+  capture, dpbossx unreachable 4/4, social 0 capturable posts.
+  MODEL CHANGE: none to pre-draw picks. Wednesday numbers to be
+  logged by tonight's grind with current model (ensemble + lag-2).
+- 2026-12-29 result 679-23-157 (open 2, close 3), cross-checked on
+  sattamatkaapp.online, kalyanmatka.help, Mama567 and other chart
+  sources; pipeline fetch added the same draw (dataset 4,137 valid
+  draws). Logged prediction (open 0,5,9 / close 1,2,4) missed both
+  sides, jodi 23 outside the 9-grid — clean miss, lag-2 tilt's first
+  live day (its weakest, weekend-spanning form). Scoreboard after
+  2026-12-29 (11 confirmed): open@3 5/11, close@3 4/11, jodi-in-9
+  3/11, exact 0/11 — in line with ~30% per-side / 9% grid baselines.
+- Daily grind 2026-12-29 (evening): pattern-panna avoidance test
+  (pattern-math/pattern_panna_test.py,
+  docs/pattern-panna-test-2026-12-29.md). Predeclared AP / run /
+  same-parity / contains-0 classes vs type-prior x digit-taste model
+  expectation on 4,137 draws: clean null — AP O/E 1.012 open /
+  0.986 close, runs 1.003/1.007, no era-consistent suppression;
+  walk-forward AP tilt (prior-only factor, last 1,208) worsens open
+  log-loss 4/4 blocks. The old 123 suppression is a single-panna
+  fluctuation, not a class effect; TP avoidance stays specific.
+  Last-302 AP runs hot both sides (O/E ~1.22) — watch only.
+  Wednesday 2026-12-30 (normal draw day) logged panna-first, model
+  unchanged (ensemble + lag-2): open ank 5 pannas 690/267/780
+  (11.36%, lag-2 from Monday's open 5, above ~10.5% break-even at
+  9.5x), ank 2 679/589/570 (10.52%, lag-1 repeat, ~break-even),
+  ank 9 568/469/379 (10.00%) -> anks 5,2,9; close ank 1
+  146/678/579, ank 2 156/679/147, ank 4 167/158/356 -> anks 1,2,4
+  (all ~10.1-10.3%, below break-even); top jodis 51,52,54. Reports/
+  dashboard regenerated, tests pass (6/6). Push tonight carries the
+  parallel programme + archive + lag-2 stress test as well (origin
+  was at 577d43c, the 2026-12-28 grind).
