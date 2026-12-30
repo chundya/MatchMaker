@@ -513,3 +513,52 @@ in expectation).
   dashboard regenerated, tests pass (6/6). Push tonight carries the
   parallel programme + archive + lag-2 stress test as well (origin
   was at 577d43c, the 2026-12-28 grind).
+- 2026-12-30 result 678-11-245 (open 1, close 1), cross-checked on
+  sattamatkaapp.online and kalyanmatka.help panel charts (close watch
+  had confirmed it on kurnool.vip and kalyanmatka.help). Pipeline
+  fetcher (dpbossx) had not yet published Wednesday, so the verified
+  row was appended to kalyan.csv directly and the pipeline rerun
+  offline; fetcher's history.json churn from mislabelled weeks was
+  discarded. Logged prediction (open 5,2,9 / close 1,2,4) missed
+  open, hit close 1 at #1 (panna 245 was not in ank-1 top pannas
+  146/678/579), jodi 11 outside the 9-grid. Scoreboard after
+  2026-12-30 (12 confirmed): open@3 5/12, close@3 5/12, jodi-in-9
+  3/12, exact 0/12 — small sample, in line with ~30% per-side / 9%
+  grid fair baselines. Archive day five captured pre-open (822e2e1).
+- Daily grind 2026-12-30 (evening): four parallel workstreams, no
+  model change. (A) After-double-jodi (docs/after-double-jodi-test-
+  2026-12-30.md): next open = doubled ank 10.10% vs 10.02% expected
+  (below the 11.66% generic lag-1 repeat control), next close 9.38%
+  vs 9.99%, lag-2 repeat after a double 11.78% vs 11.67% control —
+  clean null, no double adjustment to the lag-2 tilt; next-draw
+  double rate 11.54% vs 9.97% expected is diffuse and unpriceable.
+  (B) Month/year-end (docs/month-year-end-test-2026-12-30.md): last/
+  first draw of month (n=166 each) dead flat, date digits 3/1 not
+  suppressed in late December, year-end slices n=11-14 too small to
+  resolve anything; 31 Dec ran 11/14 years and 1 Jan 11/14 (absent
+  only Sundays and the missing 2018-19 week), so Thu 31 Dec and Fri
+  1 Jan are expected draw days. (C) Archive + shadow (docs/archive-
+  shadow-update-2026-12-30.md): 5 capture days, hashes verify 28/28,
+  every primary score's CI includes baseline (final ank 0/10 pooled
+  vs 10%, golden 6/10 vs 40%, loading top-3 2/5 vs 30%); gaps
+  unchanged (dpbossx unreachable 5/5, no final pre-close loading).
+  Close gap-4/8 shadow day 1 (Wed) pointed to {2}, actual close 1 —
+  miss, record 0/1; Thursday it points to close 4 only, already
+  inside logged close 1,2,4. (D) Panna shape (docs/panna-shape-test-
+  2026-12-30.md): span distribution and lag-1 span transitions clean
+  null vs type x taste model; raw digit-sum level null all-history
+  (recent open high-sum heat flips sign vs older era, unpredictable
+  walk-forward); DP pair-lower (aab) excess O/E 1.078 open / 1.052
+  close is watch-only, fading in last 302, moves no ank picks.
+- Thursday 2026-12-31 (normal draw day, month/year-end but no
+  boundary effect found) logged panna-first, model unchanged
+  (ensemble + lag-2): open ank 2 pannas 679/589/057 (11.16%, lag-2
+  from Tuesday's open 2, above ~10.5% break-even at 9.5x), ank 1
+  678/579/489 (10.36%, lag-1 repeat after Wednesday's double, below
+  break-even per workstream A), ank 9 568/469/379 (10.00%) -> anks
+  2,1,9; close ank 1 146/678/579 (10.31%), ank 2 156/679/147
+  (10.19%), ank 4 167/158/356 (10.13%, also the gap-4 shadow digit)
+  -> anks 1,2,4, all below break-even; top jodis 21,22,24. Graph
+  attached to the grind report (after-double rates and Thursday
+  pick probabilities vs fair/break-even lines). Reports/dashboard
+  regenerated, tests pass (6/6).

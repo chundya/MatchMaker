@@ -1,6 +1,6 @@
 # Kalyan Panel Chart — Pattern & Math Analysis
 
-*Generated: 2026-12-29 15:59 · Draws analyzed: 4151 · Range: 2012-12-31 → 2026-12-29*
+*Generated: 2026-12-30 15:59 · Draws analyzed: 4152 · Range: 2012-12-31 → 2026-12-30*
 
 > **Honesty note:** each draw is an independent random event. The stats
 > below describe the historical record; they cannot predict future draws.
@@ -11,9 +11,9 @@
 
 | metric | value |
 |---|---|
-| draws analyzed | 4151 |
-| date range | 2012-12-31 to 2026-12-29 |
-| even / odd jodis | 2092 / 2059 (50.4% even) |
+| draws analyzed | 4152 |
+| date range | 2012-12-31 to 2026-12-30 |
+| even / odd jodis | 2092 / 2060 (50.4% even) |
 | mean digit-sum | 8.99 |
 
 ## 2. Randomness tests (chi-square)
@@ -25,8 +25,8 @@ history is statistically consistent with a fair random draw.
 
 | test | chi2 | df | p-value | verdict |
 |---|---|---|---|---|
-| first digit (0-9) | 10.54 | 9 | 0.308 | uniform-consistent |
-| jodi (00-99) | 81.88 | 99 | 0.894 | uniform-consistent |
+| first digit (0-9) | 10.34 | 9 | 0.324 | uniform-consistent |
+| jodi (00-99) | 81.82 | 99 | 0.895 | uniform-consistent |
 
 ## 3. Frequencies
 
@@ -67,11 +67,11 @@ appearances, versus how many draws since the last one.
 
 | jodi | appearances | mean gap | max gap | draws since last |
 |---|---|---|---|---|
-| 31 | 56 | 74.55 | 307 | 19 |
-| 51 | 54 | 74.66 | 278 | 193 |
-| 58 | 51 | 80.96 | 339 | 53 |
-| 62 | 51 | 80.90 | 561 | 3 |
-| 6 | 51 | 77.94 | 412 | 145 |
+| 31 | 56 | 74.55 | 307 | 20 |
+| 51 | 54 | 74.66 | 278 | 194 |
+| 58 | 51 | 80.96 | 339 | 54 |
+| 62 | 51 | 80.90 | 561 | 4 |
+| 6 | 51 | 77.94 | 412 | 146 |
 
 ## 5. Streaks
 
@@ -82,7 +82,7 @@ Runs of consecutive draws with jodi >= 50: 1026 runs, mean length 2.07, longest 
 | from \ to | M | L | H |
 |---|---|---|---|
 | M | 34.8% | 31.5% | 33.6% |
-| L | 32.2% | 33.5% | 34.4% |
+| L | 32.2% | 33.5% | 34.3% |
 | H | 33.5% | 31.5% | 35.0% |
 
 Under independence every row would be ~33/33/33. Larger deviations are
@@ -96,8 +96,8 @@ past and is scored on the *next* draw. The baseline hit-rate is
 
 | rule | trials | hits | hit rate | baseline | edge |
 |---|---|---|---|---|---|
-| hot numbers (top 5) | 4051 | 208 | 5.1% | 5.0% | 0.1% |
-| same band as last | 4051 | 1398 | 34.5% | 33.3% | 1.2% |
+| hot numbers (top 5) | 4052 | 208 | 5.1% | 5.0% | 0.1% |
+| same band as last | 4052 | 1399 | 34.5% | 33.3% | 1.2% |
 
 An 'edge' reliably above zero across many trials would be evidence of a
 real pattern. On fair random data the edge fluctuates around zero.

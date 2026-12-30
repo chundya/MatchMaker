@@ -1,0 +1,40 @@
+source_url: https://dpbossmatka.in/
+capture_timestamp_ist: 2026-12-30 14:50 IST (page crawled 2026-12-30 09:19 UTC, less than a minute before fetch)
+capture_stage: pre-open (before Kalyan open declaration)
+fetch_method: browser text fetch of the public homepage; relevant published sections transcribed verbatim below
+
+--- verbatim published sections ---
+Daily Superfast Sattamatka Dpboss Matka Result of 30 December 2026 And Final Ank for Kalyan,Time Bazar, Milan Day/Night, Rajdhani Day/Night, Main Bazar and Madhur Matka
+
+Today Lucky Number
+
+Golden Ank
+1-4-6-9
+
+Final Ank
+TIME BAZAR - 9
+KALYAN - 6
+MAIN BAZAR - 6
+
+DATE: 30/Dec/2026
+FREE MATKA GUESSING DAILY
+OPEN TO CLOSE FIX ANK
+KALYAN, OPEN :- , Panna :- 290--150--139--378, Jodi :- , CLOSE :- 1--6--((3))--8
+PASSING :- ((-3-)) close pass
+
+DPBOSS Weekly Open To Close Ank Line (28-12-2026 To 03-01-2027) – All Matka Markets
+MON. 8-3-2-7, TUE. 9-4-1-6, WED. 0-5-2-7, THU. 8-3-9-4, FRI. 0-5-2-7, SAT. 1-6-8-3, SUN. 9-4-2-7
+
+KALYAN (weekly weekday line)
+बुध 1 669 5 249 6 240 7 368
+16 52 68 77
+
+--- parsed (Kalyan, 2026-12-30) ---
+golden_ank_4set: 1-4-6-9 (identical to 2026-12-29)
+final_ank_kalyan: 6 (identical to 2026-12-29)
+otc_daily_kalyan_open_4set: (blank at capture time)
+otc_daily_kalyan_panna: 290-150-139-378
+otc_daily_kalyan_jodi: (blank at capture time)
+otc_daily_kalyan_close_4set: 1-6-3-8 (published as 1--6--((3))--8, with "PASSING :- ((-3-)) close pass" already shown in the fetched text at capture time, before the Kalyan open declaration; transcribed exactly as published, not interpreted)
+weekly_otc_ank_line_wednesday_all_markets: 0-5-2-7
+weekly_kalyan_wednesday_ank_panna: 1/669, 5/249, 6/240, 7/368; jodi 16 52 68 77

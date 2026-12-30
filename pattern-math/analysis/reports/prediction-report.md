@@ -1,6 +1,6 @@
 # Prediction Report — Kalyan (single bazar)
 
-*Generated: 2026-12-29 15:59 · Trained on: all draws before 2026-12-30*
+*Generated: 2026-12-30 15:59 · Trained on: all draws before 2026-12-31*
 
 > **Read this first:** under fair-random conditions each ank has a
 > 10% chance per guess (30% for top-3, 50% for top-5) and each jodi
@@ -8,21 +8,21 @@
 > do better than this persistently. The scoreboard at the bottom
 > measures whether our predictions actually do — honestly.
 
-## Target: next draw — **2026-12-30**
+## Target: next draw — **2026-12-31**
 
-### Best-3 open anks: **5, 2, 9**
+### Best-3 open anks: **2, 1, 9**
 ### Best-3 close anks: **1, 2, 4**
 
 ### Best-9 jodi grid (top-3 open × top-3 close, ranked by probability)
 
 | rank | jodi | relative weight |
 |---|---|---|
-| 1 | **51** | 0.01171 |
-| 2 | **52** | 0.01158 |
-| 3 | **54** | 0.01151 |
-| 4 | **21** | 0.01085 |
-| 5 | **22** | 0.01072 |
-| 6 | **24** | 0.01065 |
+| 1 | **21** | 0.01151 |
+| 2 | **22** | 0.01137 |
+| 3 | **24** | 0.01130 |
+| 4 | **11** | 0.01068 |
+| 5 | **12** | 0.01055 |
+| 6 | **14** | 0.01049 |
 | 7 | **91** | 0.01031 |
 | 8 | **92** | 0.01019 |
 | 9 | **94** | 0.01013 |
@@ -31,27 +31,27 @@
 
 ### `freq`
 
-- open top-3: [6, 9, 3] (p = 0.129, 0.129, 0.124)
-- close top-3: [4, 8, 3] (p = 0.129, 0.110, 0.105)
+- open top-3: [6, 9, 1] (p = 0.129, 0.129, 0.120)
+- close top-3: [4, 8, 1] (p = 0.129, 0.110, 0.105)
 
 ### `recency`
 
-- open top-3: [1, 3, 8] (p = 0.142, 0.136, 0.115)
-- close top-3: [8, 5, 1] (p = 0.148, 0.132, 0.125)
+- open top-3: [3, 8, 4] (p = 0.142, 0.121, 0.115)
+- close top-3: [8, 5, 7] (p = 0.152, 0.137, 0.128)
 
 ### `markov`
 
-- open top-3: [3, 0, 1] (p = 0.153, 0.125, 0.125)
-- close top-3: [2, 0, 7] (p = 0.179, 0.131, 0.131)
+- open top-3: [7, 1, 5] (p = 0.186, 0.167, 0.147)
+- close top-3: [7, 4, 5] (p = 0.170, 0.148, 0.148)
 
 ### `dayfreq`
 
-- open top-3: [9, 2, 3] (p = 0.120, 0.110, 0.104)
-- close top-3: [2, 1, 5] (p = 0.116, 0.114, 0.114)
+- open top-3: [7, 3, 0] (p = 0.118, 0.108, 0.106)
+- close top-3: [1, 2, 4] (p = 0.118, 0.118, 0.116)
 
 ### `family`
 
-- open top-3: [3, 5, 1] (p = 0.100, 0.100, 0.100)
+- open top-3: [3, 1, 5] (p = 0.100, 0.100, 0.100)
 - close top-3: [5, 2, 0] (p = 0.100, 0.100, 0.100)
 
 ### `longrun`
@@ -61,7 +61,7 @@
 
 ### `repeat`
 
-- open top-3: [2, 0, 1] (p = 0.130, 0.097, 0.097)
+- open top-3: [1, 0, 2] (p = 0.130, 0.097, 0.097)
 - close top-3: [0, 1, 2] (p = 0.100, 0.100, 0.100)
 
 ### Ensemble blend
@@ -69,14 +69,14 @@
 | ank | open p | close p |
 |---|---|---|
 | 0 | 0.0978 | 0.0986 |
-| 1 | 0.0953 | 0.1031 |
-| 2 | 0.1052 | 0.1019 |
+| 1 | 0.1036 | 0.1031 |
+| 2 | 0.1116 | 0.1019 |
 | 3 | 0.0986 | 0.0992 |
 | 4 | 0.0967 | 0.1013 |
-| 5 | 0.1136 | 0.0996 |
+| 5 | 0.0988 | 0.0995 |
 | 6 | 0.0987 | 0.0992 |
 | 7 | 0.0973 | 0.0986 |
-| 8 | 0.0967 | 0.1003 |
+| 8 | 0.0968 | 0.1003 |
 | 9 | 0.1000 | 0.0983 |
 
 (uniform would be 0.100 per digit; deviations beyond ~±0.02 are
@@ -97,16 +97,15 @@ noise-level given sample sizes)
 
 | target | hits | trials | accuracy | fair baseline |
 |---|---|---|---|---|
-| open in top-3 | 5 | 11 | 45.5% | 30% |
-| close in top-3 | 4 | 11 | 36.4% | 30% |
-| jodi in top-9 | 3 | 11 | 27.3% | 9% |
-| jodi exact (top-1) | 0 | 11 | 0.0% | 1% |
+| open in top-3 | 5 | 12 | 41.7% | 30% |
+| close in top-3 | 5 | 12 | 41.7% | 30% |
+| jodi in top-9 | 3 | 12 | 25.0% | 9% |
+| jodi exact (top-1) | 0 | 12 | 0.0% | 1% |
 
 Recent confirmed predictions:
 
 | target date | open (pred→actual) | close (pred→actual) | jodi |
 |---|---|---|---|
-| 2026-10-30 | 1,0,9 → 3 (miss) | 0,5,8 → 4 (miss) | 34 |
 | 2026-12-19 | 9,1,3 → 9 (HIT) | 8,9,5 → 9 (HIT) | 99 |
 | 2026-12-21 | 9,5,3 → 4 (miss) | 1,2,4 → 6 (miss) | 46 |
 | 2026-12-22 | 4,9,5 → 9 (HIT) | 1,2,4 → 2 (HIT) | 92 |
@@ -116,3 +115,4 @@ Recent confirmed predictions:
 | 2026-12-26 | 6,9,5 → 0 (miss) | 1,2,4 → 4 (HIT) | 04 |
 | 2026-12-28 | 0,9,5 → 5 (HIT) | 1,2,4 → 6 (miss) | 56 |
 | 2026-12-29 | 0,5,9 → 2 (miss) | 1,2,4 → 3 (miss) | 23 |
+| 2026-12-30 | 5,2,9 → 1 (miss) | 1,2,4 → 1 (HIT) | 11 |
