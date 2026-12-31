@@ -562,3 +562,27 @@ in expectation).
   attached to the grind report (after-double rates and Thursday
   pick probabilities vs fair/break-even lines). Reports/dashboard
   regenerated, tests pass (6/6).
+- Thursday 2026-12-31 (before draw): Akshay asked for jodi-level
+  analysis as a whole (e.g. after 35 does 36 come more often?).
+  Five parallel workstreams, scripts+docs pattern-math/jodi_*_test.py
+  / docs/jodi-*-2026-12-31.md, 4,138 draws. (1) Transition matrix
+  100x100: less dispersed than permutation null (p=0.996), split-half
+  r~0, online shrinkage tuning chose maximum shrinkage at every
+  target; raw-count ranking below uniform walk-forward. Only class
+  standing out is known open lag-1 repeat. (2) Structured
+  conditionals: 35->36 type X(Y+1) 0.991% vs 1.003% expected (z=-0.08,
+  literal 35->36 0/42); neighbours cold, cuts/reverse/exact mildly
+  warm but sub-Bonferroni; berij/farak persistence flat; two-day ank
+  repeats add nothing beyond generic lag-1. (3) Direct jodi ML
+  (44 features, 100 candidates): worse than dependent product
+  walk-forward (top-9 10.38% vs 10.99%, LL worse 5/5 eras).
+  (4) Fingerprints: uniformity p=0.87, doubles 10.20% vs 9.97% exp,
+  open x close independence p=0.98, families/berij flat, extremes
+  below uniform-simulation typical; gap hazard flat (no due jodi),
+  early-era gap clustering absent recently. (5) Today: logged top
+  jodis 21/22/24 = 1.151/1.137/1.130% under product, top-3 of all
+  100, above 1.053% break-even (winner's-curse caveat on lag-2);
+  conditional-on-11/double re-rankings fail walk-forward every era.
+  VERDICT: no jodi-level structure beyond ank marginals + open
+  memory; jodi ranking stays product of ank model; today's logged
+  open 2,1,9 / close 1,2,4 and jodis 21,22,24 unchanged pre-draw.
